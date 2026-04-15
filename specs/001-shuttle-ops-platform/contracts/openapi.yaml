@@ -1,0 +1,76 @@
+openapi: 3.1.0
+info:
+  title: Shuttle Operations Platform API
+  version: 0.1.0
+  description: Core contract skeleton for booking, dispatch, finance, and optimization.
+servers:
+  - url: https://api.example.com
+paths:
+  /api/v1/auth/register:
+    post:
+      summary: Register passenger
+  /api/v1/auth/login:
+    post:
+      summary: Login user
+  /api/v1/me:
+    get:
+      summary: Get current profile
+  /api/v1/trips/search:
+    get:
+      summary: Search published trips
+  /api/v1/trips/{tripId}:
+    get:
+      summary: Get trip detail and seat map
+  /api/v1/bookings:
+    post:
+      summary: Create booking
+  /api/v1/bookings/{bookingId}:
+    get:
+      summary: Get booking detail
+  /api/v1/bookings/{bookingId}/cancel:
+    patch:
+      summary: Cancel booking under policy
+  /api/v1/admin/routes:
+    get:
+      summary: List routes
+    post:
+      summary: Create route
+  /api/v1/admin/trips:
+    post:
+      summary: Create trip
+  /api/v1/admin/trips/{tripId}/status:
+    patch:
+      summary: Change trip status
+  /api/v1/driver/trips/today:
+    get:
+      summary: Get today's driver assignments
+  /api/v1/driver/trips/{tripId}/boarding:
+    patch:
+      summary: Update boarding or no-show state
+  /api/v1/driver/trips/{tripId}/settlements:
+    post:
+      summary: Submit driver cash settlement
+  /api/v1/cashier/settlements:
+    get:
+      summary: List pending settlements
+  /api/v1/cashier/settlements/{settlementId}/confirm:
+    post:
+      summary: Confirm cashier settlement
+  /api/v1/accountant/reconciliation/daily:
+    get:
+      summary: Get daily reconciliation report
+  /api/v1/accountant/bank-transfers/{verificationId}/verify:
+    patch:
+      summary: Verify bank transfer
+  /api/v1/admin/trips/{tripId}/optimize-route:
+    post:
+      summary: Run route optimization
+  /api/v1/admin/trips/{tripId}/apply-optimization:
+    post:
+      summary: Accept optimization result
+  /api/v1/admin/dashboard:
+    get:
+      summary: Get admin dashboard metrics
+  /api/v1/manager/reports/governance:
+    get:
+      summary: Get read-only governance report
