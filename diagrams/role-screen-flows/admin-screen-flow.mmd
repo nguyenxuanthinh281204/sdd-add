@@ -1,0 +1,66 @@
+---
+title: Admin Screen Flow
+role: ADMIN
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#eef7e8,stroke:#4f8a3d,color:#234018,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  adminDashboard["Admin Dashboard"]
+  userMgmt["User Management"]
+  staffAccountForm["Create / Update Staff Account"]
+  routeStopMgmt["Stops and Routes"]
+  routeEditor["Route Editor"]
+  travelTimeMatrix["Travel Time Matrix"]
+  vehicleMgmt["Vehicles"]
+  seatLayoutEditor["Seat Layout Editor"]
+  tripList["Trip Management"]
+  tripEditor["Trip Create / Edit"]
+  tripDetail["Trip Detail"]
+  tripBookings["Trip Bookings / Occupancy"]
+  seatControl["Seat Block / Seat Change"]
+  dispatchBoard["Dispatch Board"]
+  dispatchDetail["Trip Execution Detail"]
+  customerService["Booking Search / Customer Service"]
+  bookingOpsDetail["Booking Operations Detail"]
+  optimization["Optimization Workspace"]
+  notificationMonitor["Notification Monitor"]
+  auditLogs["Audit Logs"]
+  policySettings["Policies and Rules"]
+
+  login --> adminDashboard
+
+  adminDashboard --> userMgmt
+  userMgmt --> staffAccountForm
+
+  adminDashboard --> routeStopMgmt
+  routeStopMgmt --> routeEditor
+  routeStopMgmt --> travelTimeMatrix
+
+  adminDashboard --> vehicleMgmt
+  vehicleMgmt --> seatLayoutEditor
+
+  adminDashboard --> tripList
+  tripList --> tripEditor
+  tripEditor --> tripDetail
+  tripDetail --> tripBookings
+  tripDetail --> seatControl
+  tripDetail --> optimization
+  tripDetail --> dispatchDetail
+
+  adminDashboard --> dispatchBoard
+  dispatchBoard --> dispatchDetail
+
+  adminDashboard --> customerService
+  customerService --> bookingOpsDetail
+  bookingOpsDetail --> tripDetail
+
+  adminDashboard --> notificationMonitor
+  adminDashboard --> auditLogs
+  adminDashboard --> policySettings
+  optimization --> tripDetail
+
+  class login entry;
+  class adminDashboard,userMgmt,staffAccountForm,routeStopMgmt,routeEditor,travelTimeMatrix,vehicleMgmt,seatLayoutEditor,tripList,tripEditor,tripDetail,tripBookings,seatControl,dispatchBoard,dispatchDetail,customerService,bookingOpsDetail,optimization,notificationMonitor,auditLogs,policySettings screen;

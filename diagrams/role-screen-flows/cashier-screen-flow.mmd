@@ -1,0 +1,29 @@
+---
+title: Cashier Screen Flow
+role: CASHIER
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#fff0f0,stroke:#b85d5d,color:#4f2525,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  settlementQueue["Settlement Queue"]
+  settlementDetail["Settlement Detail"]
+  cashConfirm["Cash Confirmation"]
+  discrepancyNote["Discrepancy Note"]
+  correctionReturn["Return for Correction"]
+  settlementStatus["Settlement Status Log"]
+
+  login --> settlementQueue
+  settlementQueue --> settlementDetail
+  settlementDetail --> cashConfirm
+  settlementDetail --> discrepancyNote
+  settlementDetail --> correctionReturn
+  cashConfirm --> settlementStatus
+  discrepancyNote --> settlementStatus
+  correctionReturn --> settlementQueue
+  settlementStatus --> settlementQueue
+
+  class login entry;
+  class settlementQueue,settlementDetail,cashConfirm,discrepancyNote,correctionReturn,settlementStatus screen;

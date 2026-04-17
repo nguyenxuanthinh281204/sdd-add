@@ -1,0 +1,35 @@
+---
+title: Manager Screen Flow
+role: MANAGER
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#f2f2f2,stroke:#6f6f6f,color:#2c2c2c,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  managerDashboard["Manager KPI Dashboard"]
+  revenueReport["Revenue and Route Report"]
+  discrepancyTrend["Discrepancy Trend"]
+  delayExceptions["Delay and Exception Report"]
+  optimizationBenefit["Optimization Benefit Report"]
+  auditTrail["Audit Trail / Governance"]
+  readOnlyDetail["Read-only Trip / Route Detail"]
+  acceptanceSignoff["Business Acceptance Sign-off"]
+
+  login --> managerDashboard
+  managerDashboard --> revenueReport
+  managerDashboard --> discrepancyTrend
+  managerDashboard --> delayExceptions
+  managerDashboard --> optimizationBenefit
+  managerDashboard --> auditTrail
+
+  revenueReport --> readOnlyDetail
+  discrepancyTrend --> readOnlyDetail
+  delayExceptions --> readOnlyDetail
+  optimizationBenefit --> readOnlyDetail
+  auditTrail --> readOnlyDetail
+  auditTrail --> acceptanceSignoff
+
+  class login entry;
+  class managerDashboard,revenueReport,discrepancyTrend,delayExceptions,optimizationBenefit,auditTrail,readOnlyDetail,acceptanceSignoff screen;

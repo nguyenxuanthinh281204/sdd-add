@@ -1,0 +1,36 @@
+---
+title: Driver Screen Flow
+role: DRIVER
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#f5ebff,stroke:#7d54b3,color:#32204c,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  todayTrips["Today Assigned Trips"]
+  tripManifest["Trip Manifest"]
+  routeStopSequence["Route and Stop Sequence"]
+  passengerStatus["Boarding / No-show Update"]
+  cashCollection["Passenger Payment Status"]
+  stopExecution["Stop Arrival / Departure"]
+  manifestExport["Print / Export Manifest"]
+  settlementSummary["Settlement Summary"]
+  settlementSubmit["Submit Cash Settlement"]
+
+  login --> todayTrips
+  todayTrips --> tripManifest
+
+  tripManifest --> routeStopSequence
+  tripManifest --> passengerStatus
+  tripManifest --> cashCollection
+  tripManifest --> manifestExport
+
+  passengerStatus --> stopExecution
+  routeStopSequence --> stopExecution
+  cashCollection --> settlementSummary
+  stopExecution --> settlementSummary
+  settlementSummary --> settlementSubmit
+
+  class login entry;
+  class todayTrips,tripManifest,routeStopSequence,passengerStatus,cashCollection,stopExecution,manifestExport,settlementSummary,settlementSubmit screen;

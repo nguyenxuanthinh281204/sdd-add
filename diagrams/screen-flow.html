@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuttle Operations Platform Screen Flow</title>
+  <style>
+    :root {
+      --page-bg: #f7f3eb;
+      --panel-bg: #fffdf8;
+      --grid-major: rgba(120, 110, 90, 0.12);
+      --grid-minor: rgba(120, 110, 90, 0.05);
+      --text: #241f17;
+      --muted: #6c6254;
+      --border: #d7cfbf;
+      --shadow: 0 18px 40px rgba(49, 40, 25, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(var(--grid-major) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+        var(--page-bg);
+      background-size: 12px 12px, 12px 12px, 60px 60px, 60px 60px, auto;
+    }
+
+    .page {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .canvas {
+      overflow: auto;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 248, 0.9);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .mermaid {
+      min-width: 1600px;
+    }
+
+    .source {
+      margin-top: 20px;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 248, 0.75);
+    }
+
+    details summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 600;
+    }
+
+    pre {
+      margin: 0;
+      padding: 0 16px 16px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>Shuttle Operations Platform Screen Flow</h1>
+    <p>Role-based screen navigation for the MVP booking, operations, finance, and reporting journeys.</p>
+
+    <section class="canvas">
+      <div class="mermaid">
+flowchart LR
+  classDef public fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef passenger fill:#e8f4ff,stroke:#2476b6,color:#17324a,stroke-width:1.5px;
+  classDef admin fill:#eef7e8,stroke:#4f8a3d,color:#234018,stroke-width:1.5px;
+  classDef driver fill:#f5ebff,stroke:#7d54b3,color:#32204c,stroke-width:1.5px;
+  classDef finance fill:#fff0f0,stroke:#b85d5d,color:#4f2525,stroke-width:1.5px;
+  classDef manager fill:#f2f2f2,stroke:#6f6f6f,color:#2c2c2c,stroke-width:1.5px;
+  classDef decision fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  subgraph public_area["Public and Authentication"]
+    direction TB
+    landing["Landing / Home"]
+    register["Register"]
+    login["Login"]
+    authPrompt["Login / Register&lt;br/&gt;to Continue Booking"]
+    roleRouter{"Role-based&lt;br/&gt;redirect"}
+    accessDenied["Access Denied /&lt;br/&gt;Session Expired"]
+
+    landing --&gt; register
+    landing --&gt; login
+    register --&gt; login
+    login --&gt; roleRouter
+    accessDenied --&gt; login
+  end
+
+  subgraph passenger_area["Passenger Journey"]
+    direction TB
+    passengerHome["Passenger Home"]
+    searchTrips["Search Trips"]
+    tripResults["Trip Results"]
+    tripDetail["Trip Detail / Seat Map"]
+    checkout["Checkout /&lt;br/&gt;Passenger Information"]
+    bookingSuccess["Booking Success"]
+    myBookings["My Bookings"]
+    bookingDetail["Booking Detail"]
+    passengerNotifications["Notification Center"]
+
+    passengerHome --&gt; searchTrips
+    passengerHome --&gt; myBookings
+    passengerHome --&gt; passengerNotifications
+    searchTrips --&gt; tripResults
+    tripResults --&gt; tripDetail
+    tripDetail --&gt; checkout
+    checkout --&gt; bookingSuccess
+    bookingSuccess --&gt; bookingDetail
+    myBookings --&gt; bookingDetail
+    bookingDetail --&gt; passengerNotifications
+  end
+
+  subgraph admin_area["Admin and Dispatch"]
+    direction TB
+    adminDashboard["Admin Dashboard"]
+    userMgmt["User Management"]
+    routeMgmt["Stops and Routes"]
+    vehicleMgmt["Vehicles and Seat Layouts"]
+    tripList["Trip Management"]
+    tripEditor["Trip Create / Edit"]
+    tripDetailOps["Trip Detail"]
+    tripBookings["Trip Bookings / Occupancy"]
+    seatControl["Seat Block / Seat Change"]
+    dispatchBoard["Dispatch Board"]
+    dispatchDetail["Trip Execution Detail"]
+    customerService["Booking Search / Customer Service"]
+    optimization["Optimization Workspace"]
+    adminNotifications["Notification Monitor"]
+
+    adminDashboard --&gt; userMgmt
+    adminDashboard --&gt; routeMgmt
+    adminDashboard --&gt; vehicleMgmt
+    adminDashboard --&gt; tripList
+    adminDashboard --&gt; dispatchBoard
+    adminDashboard --&gt; customerService
+    adminDashboard --&gt; adminNotifications
+    routeMgmt --&gt; tripEditor
+    vehicleMgmt --&gt; tripEditor
+    tripList --&gt; tripEditor
+    tripEditor --&gt; tripDetailOps
+    tripDetailOps --&gt; tripBookings
+    tripDetailOps --&gt; seatControl
+    tripDetailOps --&gt; optimization
+    tripDetailOps --&gt; dispatchDetail
+    dispatchBoard --&gt; dispatchDetail
+    customerService --&gt; tripBookings
+    optimization --&gt; tripDetailOps
+  end
+
+  subgraph driver_area["Driver Operations"]
+    direction TB
+    driverHome["Driver Today Trips"]
+    manifest["Manifest and Stop Sequence"]
+    boarding["Boarding / No-show Update"]
+    stopExecution["Stop Arrival / Departure"]
+    settlementSummary["Settlement Summary"]
+    settlementSubmit["Submit Cash Settlement"]
+
+    driverHome --&gt; manifest
+    manifest --&gt; boarding
+    manifest --&gt; stopExecution
+    boarding --&gt; stopExecution
+    stopExecution --&gt; settlementSummary
+    settlementSummary --&gt; settlementSubmit
+  end
+
+  subgraph finance_area["Cashier and Accountant"]
+    direction TB
+    cashierQueue["Settlement Queue"]
+    settlementDetail["Settlement Detail"]
+    cashierConfirm["Cash Confirmation /&lt;br/&gt;Discrepancy Note"]
+    financeDashboard["Daily Reconciliation"]
+    reconcileDetail["Trip Reconciliation Detail"]
+    transferVerify["Transfer Verification"]
+    financeExport["Review / Export Report"]
+
+    cashierQueue --&gt; settlementDetail
+    settlementDetail --&gt; cashierConfirm
+    financeDashboard --&gt; reconcileDetail
+    reconcileDetail --&gt; transferVerify
+    financeDashboard --&gt; financeExport
+  end
+
+  subgraph manager_area["Manager Review"]
+    direction TB
+    managerDashboard["Manager KPI Dashboard"]
+    revenueReport["Revenue and Route Report"]
+    exceptionReport["Exception and&lt;br/&gt;Discrepancy Report"]
+    optimizationReport["Optimization Benefit Report"]
+
+    managerDashboard --&gt; revenueReport
+    managerDashboard --&gt; exceptionReport
+    managerDashboard --&gt; optimizationReport
+  end
+
+  landing --&gt; searchTrips
+  tripDetail -. requires account .-&gt; authPrompt
+  authPrompt --&gt; login
+
+  roleRouter --&gt; passengerHome
+  roleRouter --&gt; adminDashboard
+  roleRouter --&gt; driverHome
+  roleRouter --&gt; cashierQueue
+  roleRouter --&gt; financeDashboard
+  roleRouter --&gt; managerDashboard
+
+  tripDetailOps -. publish trip .-&gt; searchTrips
+  dispatchDetail -. trip change notification .-&gt; passengerNotifications
+  settlementSubmit -. handover to cashier .-&gt; cashierQueue
+  cashierConfirm -. ready for finance review .-&gt; financeDashboard
+
+  class landing,register,login,authPrompt,accessDenied public;
+  class searchTrips,tripResults,tripDetail,checkout,bookingSuccess,myBookings,bookingDetail,passengerHome,passengerNotifications passenger;
+  class adminDashboard,userMgmt,routeMgmt,vehicleMgmt,tripList,tripEditor,tripDetailOps,tripBookings,seatControl,dispatchBoard,dispatchDetail,customerService,optimization,adminNotifications admin;
+  class driverHome,manifest,boarding,stopExecution,settlementSummary,settlementSubmit driver;
+  class cashierQueue,settlementDetail,cashierConfirm,financeDashboard,reconcileDetail,transferVerify,financeExport finance;
+  class managerDashboard,revenueReport,exceptionReport,optimizationReport manager;
+  class roleRouter decision;
+      </div>
+    </section>
+
+    <section class="source">
+      <details>
+        <summary>Mermaid Source</summary>
+        <pre><code>flowchart LR
+  classDef public fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef passenger fill:#e8f4ff,stroke:#2476b6,color:#17324a,stroke-width:1.5px;
+  classDef admin fill:#eef7e8,stroke:#4f8a3d,color:#234018,stroke-width:1.5px;
+  classDef driver fill:#f5ebff,stroke:#7d54b3,color:#32204c,stroke-width:1.5px;
+  classDef finance fill:#fff0f0,stroke:#b85d5d,color:#4f2525,stroke-width:1.5px;
+  classDef manager fill:#f2f2f2,stroke:#6f6f6f,color:#2c2c2c,stroke-width:1.5px;
+  classDef decision fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  subgraph public_area["Public and Authentication"]
+    direction TB
+    landing["Landing / Home"]
+    register["Register"]
+    login["Login"]
+    authPrompt["Login / Register&lt;br/&gt;to Continue Booking"]
+    roleRouter{"Role-based&lt;br/&gt;redirect"}
+    accessDenied["Access Denied /&lt;br/&gt;Session Expired"]
+
+    landing --&gt; register
+    landing --&gt; login
+    register --&gt; login
+    login --&gt; roleRouter
+    accessDenied --&gt; login
+  end
+
+  subgraph passenger_area["Passenger Journey"]
+    direction TB
+    passengerHome["Passenger Home"]
+    searchTrips["Search Trips"]
+    tripResults["Trip Results"]
+    tripDetail["Trip Detail / Seat Map"]
+    checkout["Checkout /&lt;br/&gt;Passenger Information"]
+    bookingSuccess["Booking Success"]
+    myBookings["My Bookings"]
+    bookingDetail["Booking Detail"]
+    passengerNotifications["Notification Center"]
+
+    passengerHome --&gt; searchTrips
+    passengerHome --&gt; myBookings
+    passengerHome --&gt; passengerNotifications
+    searchTrips --&gt; tripResults
+    tripResults --&gt; tripDetail
+    tripDetail --&gt; checkout
+    checkout --&gt; bookingSuccess
+    bookingSuccess --&gt; bookingDetail
+    myBookings --&gt; bookingDetail
+    bookingDetail --&gt; passengerNotifications
+  end
+
+  subgraph admin_area["Admin and Dispatch"]
+    direction TB
+    adminDashboard["Admin Dashboard"]
+    userMgmt["User Management"]
+    routeMgmt["Stops and Routes"]
+    vehicleMgmt["Vehicles and Seat Layouts"]
+    tripList["Trip Management"]
+    tripEditor["Trip Create / Edit"]
+    tripDetailOps["Trip Detail"]
+    tripBookings["Trip Bookings / Occupancy"]
+    seatControl["Seat Block / Seat Change"]
+    dispatchBoard["Dispatch Board"]
+    dispatchDetail["Trip Execution Detail"]
+    customerService["Booking Search / Customer Service"]
+    optimization["Optimization Workspace"]
+    adminNotifications["Notification Monitor"]
+
+    adminDashboard --&gt; userMgmt
+    adminDashboard --&gt; routeMgmt
+    adminDashboard --&gt; vehicleMgmt
+    adminDashboard --&gt; tripList
+    adminDashboard --&gt; dispatchBoard
+    adminDashboard --&gt; customerService
+    adminDashboard --&gt; adminNotifications
+    routeMgmt --&gt; tripEditor
+    vehicleMgmt --&gt; tripEditor
+    tripList --&gt; tripEditor
+    tripEditor --&gt; tripDetailOps
+    tripDetailOps --&gt; tripBookings
+    tripDetailOps --&gt; seatControl
+    tripDetailOps --&gt; optimization
+    tripDetailOps --&gt; dispatchDetail
+    dispatchBoard --&gt; dispatchDetail
+    customerService --&gt; tripBookings
+    optimization --&gt; tripDetailOps
+  end
+
+  subgraph driver_area["Driver Operations"]
+    direction TB
+    driverHome["Driver Today Trips"]
+    manifest["Manifest and Stop Sequence"]
+    boarding["Boarding / No-show Update"]
+    stopExecution["Stop Arrival / Departure"]
+    settlementSummary["Settlement Summary"]
+    settlementSubmit["Submit Cash Settlement"]
+
+    driverHome --&gt; manifest
+    manifest --&gt; boarding
+    manifest --&gt; stopExecution
+    boarding --&gt; stopExecution
+    stopExecution --&gt; settlementSummary
+    settlementSummary --&gt; settlementSubmit
+  end
+
+  subgraph finance_area["Cashier and Accountant"]
+    direction TB
+    cashierQueue["Settlement Queue"]
+    settlementDetail["Settlement Detail"]
+    cashierConfirm["Cash Confirmation /&lt;br/&gt;Discrepancy Note"]
+    financeDashboard["Daily Reconciliation"]
+    reconcileDetail["Trip Reconciliation Detail"]
+    transferVerify["Transfer Verification"]
+    financeExport["Review / Export Report"]
+
+    cashierQueue --&gt; settlementDetail
+    settlementDetail --&gt; cashierConfirm
+    financeDashboard --&gt; reconcileDetail
+    reconcileDetail --&gt; transferVerify
+    financeDashboard --&gt; financeExport
+  end
+
+  subgraph manager_area["Manager Review"]
+    direction TB
+    managerDashboard["Manager KPI Dashboard"]
+    revenueReport["Revenue and Route Report"]
+    exceptionReport["Exception and&lt;br/&gt;Discrepancy Report"]
+    optimizationReport["Optimization Benefit Report"]
+
+    managerDashboard --&gt; revenueReport
+    managerDashboard --&gt; exceptionReport
+    managerDashboard --&gt; optimizationReport
+  end
+
+  landing --&gt; searchTrips
+  tripDetail -. requires account .-&gt; authPrompt
+  authPrompt --&gt; login
+
+  roleRouter --&gt; passengerHome
+  roleRouter --&gt; adminDashboard
+  roleRouter --&gt; driverHome
+  roleRouter --&gt; cashierQueue
+  roleRouter --&gt; financeDashboard
+  roleRouter --&gt; managerDashboard
+
+  tripDetailOps -. publish trip .-&gt; searchTrips
+  dispatchDetail -. trip change notification .-&gt; passengerNotifications
+  settlementSubmit -. handover to cashier .-&gt; cashierQueue
+  cashierConfirm -. ready for finance review .-&gt; financeDashboard
+
+  class landing,register,login,authPrompt,accessDenied public;
+  class searchTrips,tripResults,tripDetail,checkout,bookingSuccess,myBookings,bookingDetail,passengerHome,passengerNotifications passenger;
+  class adminDashboard,userMgmt,routeMgmt,vehicleMgmt,tripList,tripEditor,tripDetailOps,tripBookings,seatControl,dispatchBoard,dispatchDetail,customerService,optimization,adminNotifications admin;
+  class driverHome,manifest,boarding,stopExecution,settlementSummary,settlementSubmit driver;
+  class cashierQueue,settlementDetail,cashierConfirm,financeDashboard,reconcileDetail,transferVerify,financeExport finance;
+  class managerDashboard,revenueReport,exceptionReport,optimizationReport manager;
+  class roleRouter decision;</code></pre>
+      </details>
+    </section>
+  </main>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      themeVariables: {
+        primaryColor: "#ffffff",
+        primaryTextColor: "#241f17",
+        primaryBorderColor: "#4a4338",
+        lineColor: "#585041",
+        tertiaryColor: "#fffdf8",
+        fontFamily: "Segoe UI, Helvetica Neue, Arial, sans-serif"
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "linear",
+        nodeSpacing: 40,
+        rankSpacing: 60
+      }
+    });
+  </script>
+</body>
+</html>

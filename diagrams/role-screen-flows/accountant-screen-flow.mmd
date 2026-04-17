@@ -1,0 +1,33 @@
+---
+title: Accountant Screen Flow
+role: ACCOUNTANT
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#e8f7f3,stroke:#2f8f77,color:#1d473b,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  dailyReconciliation["Daily Reconciliation"]
+  filterPanel["Filters by Date / Route /<br/>Payment Method / Discrepancy"]
+  tripReconcileDetail["Trip Reconciliation Detail"]
+  bookingPaymentSummary["Booking Payment Summary"]
+  transferVerify["Bank Transfer Verification"]
+  reviewNote["Review Note"]
+  markReviewed["Mark Report as Reviewed"]
+  financeExport["Export Finance Report"]
+
+  login --> dailyReconciliation
+  dailyReconciliation --> filterPanel
+  dailyReconciliation --> tripReconcileDetail
+  dailyReconciliation --> financeExport
+
+  filterPanel --> tripReconcileDetail
+  tripReconcileDetail --> bookingPaymentSummary
+  tripReconcileDetail --> transferVerify
+  tripReconcileDetail --> reviewNote
+  reviewNote --> markReviewed
+  markReviewed --> dailyReconciliation
+
+  class login entry;
+  class dailyReconciliation,filterPanel,tripReconcileDetail,bookingPaymentSummary,transferVerify,reviewNote,markReviewed,financeExport screen;

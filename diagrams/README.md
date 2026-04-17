@@ -51,3 +51,41 @@ Custom input/output paths:
 ```bash
 node scripts/generate-erd-html.js diagrams/erd-diagram.mmd diagrams/erd.html
 ```
+
+## Screen Flow Diagram
+
+Open the Mermaid source directly:
+
+```bash
+diagrams/screen-flow-diagram.mmd
+```
+
+Generate a browser-ready HTML preview:
+
+```bash
+node scripts/generate-screen-flow-html.js
+```
+
+Custom input/output paths:
+
+```bash
+node scripts/generate-screen-flow-html.js diagrams/screen-flow-diagram.mmd diagrams/screen-flow.html
+```
+
+Role-based screen flow sources:
+
+```bash
+diagrams/role-screen-flows/
+```
+
+Generate the combined role-based HTML preview:
+
+```bash
+node scripts/generate-role-screen-flows-html.js
+```
+
+Custom input/output paths:
+
+```bash
+node scripts/generate-role-screen-flows-html.js diagrams/role-screen-flows diagrams/screen-flows-by-role.html
+```

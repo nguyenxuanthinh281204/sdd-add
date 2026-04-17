@@ -1,0 +1,54 @@
+---
+title: Passenger Screen Flow
+role: PASSENGER
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#e8f4ff,stroke:#2476b6,color:#17324a,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  publicHome["Landing / Home"]
+  register["Register"]
+  login["Login"]
+  sessionExpired["Session Expired /<br/>Access Denied"]
+  passengerHome["Passenger Home"]
+  searchTrips["Search Trips"]
+  tripResults["Trip Results"]
+  tripDetail["Trip Detail"]
+  seatMap["Seat Map"]
+  checkout["Checkout /<br/>Passenger Information"]
+  bookingSuccess["Booking Success"]
+  myBookings["My Bookings"]
+  bookingDetail["Booking Detail"]
+  profile["Profile"]
+  notifications["Notification Center"]
+  cancelBooking["Cancel Booking"]
+
+  publicHome --> register
+  publicHome --> login
+  publicHome --> searchTrips
+  register --> login
+  sessionExpired --> login
+  login --> passengerHome
+
+  searchTrips --> tripResults
+  tripResults --> tripDetail
+  tripDetail --> seatMap
+  seatMap -. login required before checkout .-> login
+  seatMap --> checkout
+  checkout --> bookingSuccess
+  bookingSuccess --> bookingDetail
+
+  passengerHome --> searchTrips
+  passengerHome --> myBookings
+  passengerHome --> profile
+  passengerHome --> notifications
+  myBookings --> bookingDetail
+  bookingDetail --> cancelBooking
+  cancelBooking --> myBookings
+  bookingDetail --> notifications
+  notifications --> bookingDetail
+  profile --> passengerHome
+
+  class publicHome,register,login,sessionExpired entry;
+  class passengerHome,searchTrips,tripResults,tripDetail,seatMap,checkout,bookingSuccess,myBookings,bookingDetail,profile,notifications,cancelBooking screen;

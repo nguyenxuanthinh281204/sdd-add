@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shuttle Operations Platform Role-based Screen Flows</title>
+  <style>
+    :root {
+      --page-bg: #f7f3eb;
+      --panel-bg: rgba(255, 253, 248, 0.92);
+      --grid-major: rgba(120, 110, 90, 0.12);
+      --grid-minor: rgba(120, 110, 90, 0.05);
+      --text: #241f17;
+      --muted: #6c6254;
+      --border: #d7cfbf;
+      --shadow: 0 18px 40px rgba(49, 40, 25, 0.08);
+      --accent: #8a6a33;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
+        linear-gradient(var(--grid-major) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+        var(--page-bg);
+      background-size: 12px 12px, 12px 12px, 60px 60px, 60px 60px, auto;
+    }
+
+    .page {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+
+    .hero {
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.1;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .toc a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+      padding: 0 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text);
+      background: rgba(255, 253, 248, 0.88);
+      text-decoration: none;
+    }
+
+    .diagram-card {
+      margin-top: 24px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      background: var(--panel-bg);
+      box-shadow: var(--shadow);
+    }
+
+    .diagram-header {
+      margin-bottom: 16px;
+    }
+
+    .diagram-header code {
+      font-size: 13px;
+    }
+
+    .canvas {
+      overflow: auto;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 248, 0.96);
+      padding: 20px;
+    }
+
+    .mermaid {
+      min-width: 980px;
+    }
+
+    .source {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 248, 0.85);
+    }
+
+    details summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 600;
+    }
+
+    pre {
+      margin: 0;
+      padding: 0 16px 16px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        padding: 24px 16px 40px;
+      }
+
+      .mermaid {
+        min-width: 840px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <h1>Role-based Screen Flows</h1>
+      <p>Separate screen flow diagrams for each system actor and role in the shuttle operations MVP.</p>
+      <nav class="toc">
+        <a href="#passenger">PASSENGER</a><a href="#admin">ADMIN</a><a href="#driver">DRIVER</a><a href="#cashier">CASHIER</a><a href="#accountant">ACCOUNTANT</a><a href="#manager">MANAGER</a>
+      </nav>
+    </section>
+
+
+    <section class="diagram-card" id="passenger">
+      <div class="diagram-header">
+        <h2>Passenger Screen Flow</h2>
+        <p>Role: <code>PASSENGER</code> · Source: <code>diagrams/role-screen-flows/passenger-screen-flow.mmd</code></p>
+      </div>
+      <div class="canvas">
+        <div class="mermaid">
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#e8f4ff,stroke:#2476b6,color:#17324a,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  publicHome["Landing / Home"]
+  register["Register"]
+  login["Login"]
+  sessionExpired["Session Expired /&lt;br/&gt;Access Denied"]
+  passengerHome["Passenger Home"]
+  searchTrips["Search Trips"]
+  tripResults["Trip Results"]
+  tripDetail["Trip Detail"]
+  seatMap["Seat Map"]
+  checkout["Checkout /&lt;br/&gt;Passenger Information"]
+  bookingSuccess["Booking Success"]
+  myBookings["My Bookings"]
+  bookingDetail["Booking Detail"]
+  profile["Profile"]
+  notifications["Notification Center"]
+  cancelBooking["Cancel Booking"]
+
+  publicHome --&gt; register
+  publicHome --&gt; login
+  publicHome --&gt; searchTrips
+  register --&gt; login
+  sessionExpired --&gt; login
+  login --&gt; passengerHome
+
+  searchTrips --&gt; tripResults
+  tripResults --&gt; tripDetail
+  tripDetail --&gt; seatMap
+  seatMap -. login required before checkout .-&gt; login
+  seatMap --&gt; checkout
+  checkout --&gt; bookingSuccess
+  bookingSuccess --&gt; bookingDetail
+
+  passengerHome --&gt; searchTrips
+  passengerHome --&gt; myBookings
+  passengerHome --&gt; profile
+  passengerHome --&gt; notifications
+  myBookings --&gt; bookingDetail
+  bookingDetail --&gt; cancelBooking
+  cancelBooking --&gt; myBookings
+  bookingDetail --&gt; notifications
+  notifications --&gt; bookingDetail
+  profile --&gt; passengerHome
+
+  class publicHome,register,login,sessionExpired entry;
+  class passengerHome,searchTrips,tripResults,tripDetail,seatMap,checkout,bookingSuccess,myBookings,bookingDetail,profile,notifications,cancelBooking screen;
+        </div>
+      </div>
+      <details class="source">
+        <summary>Mermaid Source</summary>
+        <pre><code>---
+title: Passenger Screen Flow
+role: PASSENGER
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#e8f4ff,stroke:#2476b6,color:#17324a,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  publicHome["Landing / Home"]
+  register["Register"]
+  login["Login"]
+  sessionExpired["Session Expired /&lt;br/&gt;Access Denied"]
+  passengerHome["Passenger Home"]
+  searchTrips["Search Trips"]
+  tripResults["Trip Results"]
+  tripDetail["Trip Detail"]
+  seatMap["Seat Map"]
+  checkout["Checkout /&lt;br/&gt;Passenger Information"]
+  bookingSuccess["Booking Success"]
+  myBookings["My Bookings"]
+  bookingDetail["Booking Detail"]
+  profile["Profile"]
+  notifications["Notification Center"]
+  cancelBooking["Cancel Booking"]
+
+  publicHome --&gt; register
+  publicHome --&gt; login
+  publicHome --&gt; searchTrips
+  register --&gt; login
+  sessionExpired --&gt; login
+  login --&gt; passengerHome
+
+  searchTrips --&gt; tripResults
+  tripResults --&gt; tripDetail
+  tripDetail --&gt; seatMap
+  seatMap -. login required before checkout .-&gt; login
+  seatMap --&gt; checkout
+  checkout --&gt; bookingSuccess
+  bookingSuccess --&gt; bookingDetail
+
+  passengerHome --&gt; searchTrips
+  passengerHome --&gt; myBookings
+  passengerHome --&gt; profile
+  passengerHome --&gt; notifications
+  myBookings --&gt; bookingDetail
+  bookingDetail --&gt; cancelBooking
+  cancelBooking --&gt; myBookings
+  bookingDetail --&gt; notifications
+  notifications --&gt; bookingDetail
+  profile --&gt; passengerHome
+
+  class publicHome,register,login,sessionExpired entry;
+  class passengerHome,searchTrips,tripResults,tripDetail,seatMap,checkout,bookingSuccess,myBookings,bookingDetail,profile,notifications,cancelBooking screen;
+</code></pre>
+      </details>
+    </section>
+
+    <section class="diagram-card" id="admin">
+      <div class="diagram-header">
+        <h2>Admin Screen Flow</h2>
+        <p>Role: <code>ADMIN</code> · Source: <code>diagrams/role-screen-flows/admin-screen-flow.mmd</code></p>
+      </div>
+      <div class="canvas">
+        <div class="mermaid">
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#eef7e8,stroke:#4f8a3d,color:#234018,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  adminDashboard["Admin Dashboard"]
+  userMgmt["User Management"]
+  staffAccountForm["Create / Update Staff Account"]
+  routeStopMgmt["Stops and Routes"]
+  routeEditor["Route Editor"]
+  travelTimeMatrix["Travel Time Matrix"]
+  vehicleMgmt["Vehicles"]
+  seatLayoutEditor["Seat Layout Editor"]
+  tripList["Trip Management"]
+  tripEditor["Trip Create / Edit"]
+  tripDetail["Trip Detail"]
+  tripBookings["Trip Bookings / Occupancy"]
+  seatControl["Seat Block / Seat Change"]
+  dispatchBoard["Dispatch Board"]
+  dispatchDetail["Trip Execution Detail"]
+  customerService["Booking Search / Customer Service"]
+  bookingOpsDetail["Booking Operations Detail"]
+  optimization["Optimization Workspace"]
+  notificationMonitor["Notification Monitor"]
+  auditLogs["Audit Logs"]
+  policySettings["Policies and Rules"]
+
+  login --&gt; adminDashboard
+
+  adminDashboard --&gt; userMgmt
+  userMgmt --&gt; staffAccountForm
+
+  adminDashboard --&gt; routeStopMgmt
+  routeStopMgmt --&gt; routeEditor
+  routeStopMgmt --&gt; travelTimeMatrix
+
+  adminDashboard --&gt; vehicleMgmt
+  vehicleMgmt --&gt; seatLayoutEditor
+
+  adminDashboard --&gt; tripList
+  tripList --&gt; tripEditor
+  tripEditor --&gt; tripDetail
+  tripDetail --&gt; tripBookings
+  tripDetail --&gt; seatControl
+  tripDetail --&gt; optimization
+  tripDetail --&gt; dispatchDetail
+
+  adminDashboard --&gt; dispatchBoard
+  dispatchBoard --&gt; dispatchDetail
+
+  adminDashboard --&gt; customerService
+  customerService --&gt; bookingOpsDetail
+  bookingOpsDetail --&gt; tripDetail
+
+  adminDashboard --&gt; notificationMonitor
+  adminDashboard --&gt; auditLogs
+  adminDashboard --&gt; policySettings
+  optimization --&gt; tripDetail
+
+  class login entry;
+  class adminDashboard,userMgmt,staffAccountForm,routeStopMgmt,routeEditor,travelTimeMatrix,vehicleMgmt,seatLayoutEditor,tripList,tripEditor,tripDetail,tripBookings,seatControl,dispatchBoard,dispatchDetail,customerService,bookingOpsDetail,optimization,notificationMonitor,auditLogs,policySettings screen;
+        </div>
+      </div>
+      <details class="source">
+        <summary>Mermaid Source</summary>
+        <pre><code>---
+title: Admin Screen Flow
+role: ADMIN
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#eef7e8,stroke:#4f8a3d,color:#234018,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  adminDashboard["Admin Dashboard"]
+  userMgmt["User Management"]
+  staffAccountForm["Create / Update Staff Account"]
+  routeStopMgmt["Stops and Routes"]
+  routeEditor["Route Editor"]
+  travelTimeMatrix["Travel Time Matrix"]
+  vehicleMgmt["Vehicles"]
+  seatLayoutEditor["Seat Layout Editor"]
+  tripList["Trip Management"]
+  tripEditor["Trip Create / Edit"]
+  tripDetail["Trip Detail"]
+  tripBookings["Trip Bookings / Occupancy"]
+  seatControl["Seat Block / Seat Change"]
+  dispatchBoard["Dispatch Board"]
+  dispatchDetail["Trip Execution Detail"]
+  customerService["Booking Search / Customer Service"]
+  bookingOpsDetail["Booking Operations Detail"]
+  optimization["Optimization Workspace"]
+  notificationMonitor["Notification Monitor"]
+  auditLogs["Audit Logs"]
+  policySettings["Policies and Rules"]
+
+  login --&gt; adminDashboard
+
+  adminDashboard --&gt; userMgmt
+  userMgmt --&gt; staffAccountForm
+
+  adminDashboard --&gt; routeStopMgmt
+  routeStopMgmt --&gt; routeEditor
+  routeStopMgmt --&gt; travelTimeMatrix
+
+  adminDashboard --&gt; vehicleMgmt
+  vehicleMgmt --&gt; seatLayoutEditor
+
+  adminDashboard --&gt; tripList
+  tripList --&gt; tripEditor
+  tripEditor --&gt; tripDetail
+  tripDetail --&gt; tripBookings
+  tripDetail --&gt; seatControl
+  tripDetail --&gt; optimization
+  tripDetail --&gt; dispatchDetail
+
+  adminDashboard --&gt; dispatchBoard
+  dispatchBoard --&gt; dispatchDetail
+
+  adminDashboard --&gt; customerService
+  customerService --&gt; bookingOpsDetail
+  bookingOpsDetail --&gt; tripDetail
+
+  adminDashboard --&gt; notificationMonitor
+  adminDashboard --&gt; auditLogs
+  adminDashboard --&gt; policySettings
+  optimization --&gt; tripDetail
+
+  class login entry;
+  class adminDashboard,userMgmt,staffAccountForm,routeStopMgmt,routeEditor,travelTimeMatrix,vehicleMgmt,seatLayoutEditor,tripList,tripEditor,tripDetail,tripBookings,seatControl,dispatchBoard,dispatchDetail,customerService,bookingOpsDetail,optimization,notificationMonitor,auditLogs,policySettings screen;
+</code></pre>
+      </details>
+    </section>
+
+    <section class="diagram-card" id="driver">
+      <div class="diagram-header">
+        <h2>Driver Screen Flow</h2>
+        <p>Role: <code>DRIVER</code> · Source: <code>diagrams/role-screen-flows/driver-screen-flow.mmd</code></p>
+      </div>
+      <div class="canvas">
+        <div class="mermaid">
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#f5ebff,stroke:#7d54b3,color:#32204c,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  todayTrips["Today Assigned Trips"]
+  tripManifest["Trip Manifest"]
+  routeStopSequence["Route and Stop Sequence"]
+  passengerStatus["Boarding / No-show Update"]
+  cashCollection["Passenger Payment Status"]
+  stopExecution["Stop Arrival / Departure"]
+  manifestExport["Print / Export Manifest"]
+  settlementSummary["Settlement Summary"]
+  settlementSubmit["Submit Cash Settlement"]
+
+  login --&gt; todayTrips
+  todayTrips --&gt; tripManifest
+
+  tripManifest --&gt; routeStopSequence
+  tripManifest --&gt; passengerStatus
+  tripManifest --&gt; cashCollection
+  tripManifest --&gt; manifestExport
+
+  passengerStatus --&gt; stopExecution
+  routeStopSequence --&gt; stopExecution
+  cashCollection --&gt; settlementSummary
+  stopExecution --&gt; settlementSummary
+  settlementSummary --&gt; settlementSubmit
+
+  class login entry;
+  class todayTrips,tripManifest,routeStopSequence,passengerStatus,cashCollection,stopExecution,manifestExport,settlementSummary,settlementSubmit screen;
+        </div>
+      </div>
+      <details class="source">
+        <summary>Mermaid Source</summary>
+        <pre><code>---
+title: Driver Screen Flow
+role: DRIVER
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#f5ebff,stroke:#7d54b3,color:#32204c,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  todayTrips["Today Assigned Trips"]
+  tripManifest["Trip Manifest"]
+  routeStopSequence["Route and Stop Sequence"]
+  passengerStatus["Boarding / No-show Update"]
+  cashCollection["Passenger Payment Status"]
+  stopExecution["Stop Arrival / Departure"]
+  manifestExport["Print / Export Manifest"]
+  settlementSummary["Settlement Summary"]
+  settlementSubmit["Submit Cash Settlement"]
+
+  login --&gt; todayTrips
+  todayTrips --&gt; tripManifest
+
+  tripManifest --&gt; routeStopSequence
+  tripManifest --&gt; passengerStatus
+  tripManifest --&gt; cashCollection
+  tripManifest --&gt; manifestExport
+
+  passengerStatus --&gt; stopExecution
+  routeStopSequence --&gt; stopExecution
+  cashCollection --&gt; settlementSummary
+  stopExecution --&gt; settlementSummary
+  settlementSummary --&gt; settlementSubmit
+
+  class login entry;
+  class todayTrips,tripManifest,routeStopSequence,passengerStatus,cashCollection,stopExecution,manifestExport,settlementSummary,settlementSubmit screen;
+</code></pre>
+      </details>
+    </section>
+
+    <section class="diagram-card" id="cashier">
+      <div class="diagram-header">
+        <h2>Cashier Screen Flow</h2>
+        <p>Role: <code>CASHIER</code> · Source: <code>diagrams/role-screen-flows/cashier-screen-flow.mmd</code></p>
+      </div>
+      <div class="canvas">
+        <div class="mermaid">
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#fff0f0,stroke:#b85d5d,color:#4f2525,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  settlementQueue["Settlement Queue"]
+  settlementDetail["Settlement Detail"]
+  cashConfirm["Cash Confirmation"]
+  discrepancyNote["Discrepancy Note"]
+  correctionReturn["Return for Correction"]
+  settlementStatus["Settlement Status Log"]
+
+  login --&gt; settlementQueue
+  settlementQueue --&gt; settlementDetail
+  settlementDetail --&gt; cashConfirm
+  settlementDetail --&gt; discrepancyNote
+  settlementDetail --&gt; correctionReturn
+  cashConfirm --&gt; settlementStatus
+  discrepancyNote --&gt; settlementStatus
+  correctionReturn --&gt; settlementQueue
+  settlementStatus --&gt; settlementQueue
+
+  class login entry;
+  class settlementQueue,settlementDetail,cashConfirm,discrepancyNote,correctionReturn,settlementStatus screen;
+        </div>
+      </div>
+      <details class="source">
+        <summary>Mermaid Source</summary>
+        <pre><code>---
+title: Cashier Screen Flow
+role: CASHIER
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#fff0f0,stroke:#b85d5d,color:#4f2525,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  settlementQueue["Settlement Queue"]
+  settlementDetail["Settlement Detail"]
+  cashConfirm["Cash Confirmation"]
+  discrepancyNote["Discrepancy Note"]
+  correctionReturn["Return for Correction"]
+  settlementStatus["Settlement Status Log"]
+
+  login --&gt; settlementQueue
+  settlementQueue --&gt; settlementDetail
+  settlementDetail --&gt; cashConfirm
+  settlementDetail --&gt; discrepancyNote
+  settlementDetail --&gt; correctionReturn
+  cashConfirm --&gt; settlementStatus
+  discrepancyNote --&gt; settlementStatus
+  correctionReturn --&gt; settlementQueue
+  settlementStatus --&gt; settlementQueue
+
+  class login entry;
+  class settlementQueue,settlementDetail,cashConfirm,discrepancyNote,correctionReturn,settlementStatus screen;
+</code></pre>
+      </details>
+    </section>
+
+    <section class="diagram-card" id="accountant">
+      <div class="diagram-header">
+        <h2>Accountant Screen Flow</h2>
+        <p>Role: <code>ACCOUNTANT</code> · Source: <code>diagrams/role-screen-flows/accountant-screen-flow.mmd</code></p>
+      </div>
+      <div class="canvas">
+        <div class="mermaid">
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#e8f7f3,stroke:#2f8f77,color:#1d473b,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  dailyReconciliation["Daily Reconciliation"]
+  filterPanel["Filters by Date / Route /&lt;br/&gt;Payment Method / Discrepancy"]
+  tripReconcileDetail["Trip Reconciliation Detail"]
+  bookingPaymentSummary["Booking Payment Summary"]
+  transferVerify["Bank Transfer Verification"]
+  reviewNote["Review Note"]
+  markReviewed["Mark Report as Reviewed"]
+  financeExport["Export Finance Report"]
+
+  login --&gt; dailyReconciliation
+  dailyReconciliation --&gt; filterPanel
+  dailyReconciliation --&gt; tripReconcileDetail
+  dailyReconciliation --&gt; financeExport
+
+  filterPanel --&gt; tripReconcileDetail
+  tripReconcileDetail --&gt; bookingPaymentSummary
+  tripReconcileDetail --&gt; transferVerify
+  tripReconcileDetail --&gt; reviewNote
+  reviewNote --&gt; markReviewed
+  markReviewed --&gt; dailyReconciliation
+
+  class login entry;
+  class dailyReconciliation,filterPanel,tripReconcileDetail,bookingPaymentSummary,transferVerify,reviewNote,markReviewed,financeExport screen;
+        </div>
+      </div>
+      <details class="source">
+        <summary>Mermaid Source</summary>
+        <pre><code>---
+title: Accountant Screen Flow
+role: ACCOUNTANT
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#e8f7f3,stroke:#2f8f77,color:#1d473b,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  dailyReconciliation["Daily Reconciliation"]
+  filterPanel["Filters by Date / Route /&lt;br/&gt;Payment Method / Discrepancy"]
+  tripReconcileDetail["Trip Reconciliation Detail"]
+  bookingPaymentSummary["Booking Payment Summary"]
+  transferVerify["Bank Transfer Verification"]
+  reviewNote["Review Note"]
+  markReviewed["Mark Report as Reviewed"]
+  financeExport["Export Finance Report"]
+
+  login --&gt; dailyReconciliation
+  dailyReconciliation --&gt; filterPanel
+  dailyReconciliation --&gt; tripReconcileDetail
+  dailyReconciliation --&gt; financeExport
+
+  filterPanel --&gt; tripReconcileDetail
+  tripReconcileDetail --&gt; bookingPaymentSummary
+  tripReconcileDetail --&gt; transferVerify
+  tripReconcileDetail --&gt; reviewNote
+  reviewNote --&gt; markReviewed
+  markReviewed --&gt; dailyReconciliation
+
+  class login entry;
+  class dailyReconciliation,filterPanel,tripReconcileDetail,bookingPaymentSummary,transferVerify,reviewNote,markReviewed,financeExport screen;
+</code></pre>
+      </details>
+    </section>
+
+    <section class="diagram-card" id="manager">
+      <div class="diagram-header">
+        <h2>Manager Screen Flow</h2>
+        <p>Role: <code>MANAGER</code> · Source: <code>diagrams/role-screen-flows/manager-screen-flow.mmd</code></p>
+      </div>
+      <div class="canvas">
+        <div class="mermaid">
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#f2f2f2,stroke:#6f6f6f,color:#2c2c2c,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  managerDashboard["Manager KPI Dashboard"]
+  revenueReport["Revenue and Route Report"]
+  discrepancyTrend["Discrepancy Trend"]
+  delayExceptions["Delay and Exception Report"]
+  optimizationBenefit["Optimization Benefit Report"]
+  auditTrail["Audit Trail / Governance"]
+  readOnlyDetail["Read-only Trip / Route Detail"]
+  acceptanceSignoff["Business Acceptance Sign-off"]
+
+  login --&gt; managerDashboard
+  managerDashboard --&gt; revenueReport
+  managerDashboard --&gt; discrepancyTrend
+  managerDashboard --&gt; delayExceptions
+  managerDashboard --&gt; optimizationBenefit
+  managerDashboard --&gt; auditTrail
+
+  revenueReport --&gt; readOnlyDetail
+  discrepancyTrend --&gt; readOnlyDetail
+  delayExceptions --&gt; readOnlyDetail
+  optimizationBenefit --&gt; readOnlyDetail
+  auditTrail --&gt; readOnlyDetail
+  auditTrail --&gt; acceptanceSignoff
+
+  class login entry;
+  class managerDashboard,revenueReport,discrepancyTrend,delayExceptions,optimizationBenefit,auditTrail,readOnlyDetail,acceptanceSignoff screen;
+        </div>
+      </div>
+      <details class="source">
+        <summary>Mermaid Source</summary>
+        <pre><code>---
+title: Manager Screen Flow
+role: MANAGER
+---
+flowchart TB
+  classDef entry fill:#fff3e0,stroke:#c77d2b,color:#5d3614,stroke-width:1.5px;
+  classDef screen fill:#f2f2f2,stroke:#6f6f6f,color:#2c2c2c,stroke-width:1.5px;
+  classDef state fill:#fff8d6,stroke:#a27d00,color:#594500,stroke-width:1.5px;
+
+  login["Login"]
+  managerDashboard["Manager KPI Dashboard"]
+  revenueReport["Revenue and Route Report"]
+  discrepancyTrend["Discrepancy Trend"]
+  delayExceptions["Delay and Exception Report"]
+  optimizationBenefit["Optimization Benefit Report"]
+  auditTrail["Audit Trail / Governance"]
+  readOnlyDetail["Read-only Trip / Route Detail"]
+  acceptanceSignoff["Business Acceptance Sign-off"]
+
+  login --&gt; managerDashboard
+  managerDashboard --&gt; revenueReport
+  managerDashboard --&gt; discrepancyTrend
+  managerDashboard --&gt; delayExceptions
+  managerDashboard --&gt; optimizationBenefit
+  managerDashboard --&gt; auditTrail
+
+  revenueReport --&gt; readOnlyDetail
+  discrepancyTrend --&gt; readOnlyDetail
+  delayExceptions --&gt; readOnlyDetail
+  optimizationBenefit --&gt; readOnlyDetail
+  auditTrail --&gt; readOnlyDetail
+  auditTrail --&gt; acceptanceSignoff
+
+  class login entry;
+  class managerDashboard,revenueReport,discrepancyTrend,delayExceptions,optimizationBenefit,auditTrail,readOnlyDetail,acceptanceSignoff screen;
+</code></pre>
+      </details>
+    </section>
+  </main>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      themeVariables: {
+        primaryColor: "#ffffff",
+        primaryTextColor: "#241f17",
+        primaryBorderColor: "#4a4338",
+        lineColor: "#585041",
+        tertiaryColor: "#fffdf8",
+        fontFamily: "Segoe UI, Helvetica Neue, Arial, sans-serif"
+      },
+      flowchart: {
+        htmlLabels: true,
+        curve: "linear",
+        nodeSpacing: 40,
+        rankSpacing: 60
+      }
+    });
+  </script>
+</body>
+</html>

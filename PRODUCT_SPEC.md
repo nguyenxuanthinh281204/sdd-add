@@ -4,7 +4,34 @@
 
 ## 1. Project Overview
 
-### 1.1 Problem Statement
+### 1.1 Product Overview
+
+The AI-powered Interprovincial Shuttle Booking and Route Optimization System is
+a role-based web platform for a single shuttle operator to manage the full
+journey from trip publication to post-trip reconciliation. It replaces
+fragmented tools such as phone calls, chat messages, spreadsheets, and paper
+manifests with one centralized operational system.
+
+The product connects four business capabilities in a single workflow:
+
+- Commerce: passengers search trips, choose seats, create bookings, and receive
+  confirmations.
+- Operations: admins publish trips, assign vehicles and drivers, manage seat
+  inventory, and monitor day-to-day execution.
+- Finance control: drivers submit collected cash, cashiers confirm handover,
+  and accountants reconcile booking revenue and transfer records.
+- Optimization and reporting: the system suggests improved stop sequences for
+  future trips and exposes dashboards for occupancy, revenue, and exceptions.
+
+For the MVP, the product is intentionally scoped around predefined routes,
+approved stops, and explainable optimization instead of complex marketplace
+behavior, live GPS telematics, or automated payment gateways. This keeps the
+solution realistic for Vietnamese interprovincial shuttle operations while
+still delivering clear business value: fewer booking errors, faster trip setup,
+better seat utilization, stronger financial traceability, and a more
+consistent passenger experience.
+
+### 1.2 Problem Statement
 
 Interprovincial shuttle and limousine transport in Vietnam is still often managed through phone calls, Facebook pages, Zalo messages, spreadsheets, and manual coordination. This creates common problems:
 
@@ -16,7 +43,7 @@ Interprovincial shuttle and limousine transport in Vietnam is still often manage
 
 This project solves these issues by building a working shuttle booking platform with a practical route optimization module that helps operators plan trips more efficiently.
 
-### 1.2 Target Users and System Actors
+### 1.3 Target Users and System Actors
 
 | User Type | Needs |
 | --- | --- |
@@ -27,7 +54,7 @@ This project solves these issues by building a working shuttle booking platform 
 | Accountant | Review daily revenue, reconcile cash/bank transfer records, export finance reports |
 | Manager | View business KPIs, approve operational rules, monitor route performance and exceptions |
 
-### 1.2.1 Actor Responsibilities
+### 1.3.1 Actor Responsibilities
 
 | Actor | Primary Responsibilities | Key Screens/Modules |
 | --- | --- | --- |
@@ -38,7 +65,7 @@ This project solves these issues by building a working shuttle booking platform 
 | Admin/Operator | Maintain routes, trips, vehicles, seat maps, users, notifications, route optimization | Admin dashboard, CRUD modules |
 | Manager | Read-only overview of KPIs, occupancy, revenue, route utilization, exception logs | Dashboard, reports |
 
-### 1.2.2 Role Design for MVP
+### 1.3.2 Role Design for MVP
 
 - `PASSENGER`: self-service booking user.
 - `DRIVER`: operational user assigned to trips.
@@ -47,7 +74,7 @@ This project solves these issues by building a working shuttle booking platform 
 - `ADMIN`: full configuration and operational management user.
 - `MANAGER`: read-only reporting role. This role may be merged with `ADMIN` if the team needs to reduce scope, but the responsibilities should still be documented.
 
-### 1.3 Project Goals
+### 1.4 Project Goals
 
 - Build a working end-to-end system for booking interprovincial shuttle trips.
 - Prevent double-booked seats through centralized seat management.
@@ -55,7 +82,7 @@ This project solves these issues by building a working shuttle booking platform 
 - Provide a simple AI-assisted route optimization feature that improves stop ordering and trip efficiency.
 - Deliver a deployable student project within 14 weeks.
 
-### 1.4 Success Criteria
+### 1.5 Success Criteria
 
 - Passenger can complete search to booking confirmation in under 3 minutes.
 - Admin can create a trip in under 3 minutes.
@@ -63,7 +90,7 @@ This project solves these issues by building a working shuttle booking platform 
 - Route optimization produces a suggested stop sequence in under 10 seconds for normal demo data.
 - Dashboard shows useful operational metrics such as trips, occupancy, and bookings.
 
-### 1.5 Project Assumptions
+### 1.6 Project Assumptions
 
 - The MVP is built for one shuttle operator/company, not a multi-company marketplace.
 - Trips mainly follow predefined interprovincial corridors, for example Ho Chi Minh City to Da Lat or Hanoi to Hai Phong.
