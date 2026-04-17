@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIShuttleBookingSystem - Software Requirements Specification</title>
+  <style>
+    :root {
+      --bg: #f5f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #d6d3d1;
+      --accent: #0f766e;
+      --accent-soft: #ccfbf1;
+      --heading: #7c2d12;
+      --table-head: #f3f4f6;
+      --shadow: 0 12px 30px rgba(31, 41, 55, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.08), transparent 28%),
+        radial-gradient(circle at top right, rgba(124, 45, 18, 0.08), transparent 26%),
+        linear-gradient(180deg, #f7f3eb 0%, #efe9dc 100%);
+      color: var(--ink);
+      font: 15px/1.6 "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 24px auto 40px;
+      background: var(--paper);
+      border: 1px solid rgba(124, 45, 18, 0.08);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      padding: 40px 52px 28px;
+      background:
+        linear-gradient(135deg, rgba(15, 118, 110, 0.1), rgba(124, 45, 18, 0.1)),
+        linear-gradient(135deg, #fffaf0, #fffdf8);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, h4 {
+      color: var(--heading);
+      margin: 0 0 12px;
+      line-height: 1.25;
+    }
+
+    h1 {
+      font-size: 36px;
+      margin-top: 16px;
+    }
+
+    h2 {
+      font-size: 28px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      margin-top: 32px;
+    }
+
+    h3 {
+      font-size: 21px;
+      margin-top: 24px;
+    }
+
+    h4 {
+      font-size: 17px;
+      margin-top: 18px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .meta-card {
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .meta-card strong {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .content {
+      padding: 18px 52px 42px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul, ol {
+      margin: 10px 0 10px 22px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    .toc {
+      margin: 24px 0 30px;
+      padding: 20px 22px;
+      background: #fcfaf5;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    .toc ol {
+      columns: 2;
+      gap: 30px;
+      margin-left: 20px;
+    }
+
+    .toc a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .toc a:hover {
+      text-decoration: underline;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 20px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--table-head);
+      color: #111827;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ecfeff;
+      color: #155e75;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid #bae6fd;
+      margin: 2px 4px 2px 0;
+    }
+
+    .note {
+      padding: 16px 18px;
+      margin: 16px 0;
+      border-left: 4px solid var(--accent);
+      background: #f0fdfa;
+      border-radius: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fff 0%, #fffaf4 100%);
+    }
+
+    .mermaid {
+      margin: 18px 0 24px;
+      padding: 16px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    code {
+      background: #f3f4f6;
+      padding: 1px 5px;
+      border-radius: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.94em;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .toc ol {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <span class="eyebrow">Software Requirements Specification</span>
+      <h1>AIShuttleBookingSystem</h1>
+      <p>
+        SRS for the AI-powered interprovincial shuttle booking, dispatch, settlement,
+        and route optimization platform.
+      </p>
+      <div class="meta-grid">
+        <div class="meta-card">
+          <strong>Project Code</strong>
+          AISBS
+        </div>
+        <div class="meta-card">
+          <strong>Document Code</strong>
+          AISBS-SRS-v1.0
+        </div>
+        <div class="meta-card">
+          <strong>Date</strong>
+          2026-04-15
+        </div>
+        <div class="meta-card">
+          <strong>Status</strong>
+          Draft Baseline
+        </div>
+      </div>
+    </section>
+
+    <section class="content">
+      <nav class="toc">
+        <h3>Table of Contents</h3>
+        <ol>
+          <li><a href="#record-of-changes">Record of Changes</a></li>
+          <li><a href="#product-overview">Product Overview</a></li>
+          <li><a href="#user-requirements">User Requirements</a></li>
+          <li><a href="#software-features">Software Features</a></li>
+          <li><a href="#non-functional-requirements">Non-Functional Requirements</a></li>
+          <li><a href="#requirement-appendix">Requirement Appendix</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="record-of-changes">I. Record of Changes</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>A/M/D</th>
+            <th>In Charge</th>
+            <th>Change Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2026-04-15</td>
+            <td>A</td>
+            <td>Codex</td>
+            <td>Initial SRS baseline created for AIShuttleBookingSystem based on repository product artifacts and the provided SRS template.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small">A = Added, M = Modified, D = Deleted</p>
+
+      <h2 id="product-overview">II. Software Requirement Specification</h2>
+      <h3>1. Product Overview</h3>
+      <p>
+        AIShuttleBookingSystem is a web-based platform for interprovincial shuttle and
+        limousine operators in Vietnam. The system replaces fragmented phone calls,
+        Facebook/Zalo messages, spreadsheets, and manual reconciliation with a unified
+        operational product that supports seat booking, trip publication, dispatch,
+        driver execution, cashier settlement, accountant reconciliation, and
+        AI-assisted route optimization.
+      </p>
+      <p>
+        The product is designed for a single shuttle operator in the MVP. It focuses on
+        predefined routes and approved stops, not arbitrary on-demand pickup. The
+        platform is intended to provide one source of truth for passengers, drivers,
+        operations staff, finance staff, and managers.
+      </p>
+
+      <div class="note">
+        The MVP is planned in 4 iterations: core booking and scheduling, dispatch and
+        trip execution, finance and reconciliation, then optimization and governance.
+      </div>
+
+      <h4>1.1 System Context Diagram</h4>
+      <div class="mermaid">
+flowchart LR
+  classDef actor fill:#FFF4DB,stroke:#B7791F,color:#5B3416,stroke-width:1px;
+  classDef system fill:#DBEAFE,stroke:#1D4ED8,color:#1E3A8A,stroke-width:2px;
+  system["AI-powered Interprovincial<br/>Shuttle Booking and Route<br/>Optimization System"]
+  class system system;
+
+  passenger["Passenger<br/><br/>Search trips, choose<br/>seats, book tickets,<br/>receive confirmation,<br/>review bookings"]
+  class passenger actor;
+  passenger <-->|"Search, book, cancel within<br/>policy, review notifications and<br/>booking history"| system
+
+  driver["Driver<br/><br/>View assigned trip<br/>information and passenger<br/>manifest, know<br/>pickup/dropoff sequence,<br/>record collected cash if<br/>required"]
+  class driver actor;
+  driver <-->|"View assigned trip, passenger<br/>manifest, trip stops, confirm<br/>boarding, submit collected cash<br/>summary"| system
+
+  admin_operator["Admin/Operator<br/><br/>Create routes and trips,<br/>assign vehicles and<br/>drivers, monitor bookings,<br/>run route optimization,<br/>manage operations"]
+  class admin_operator actor;
+  admin_operator <-->|"Maintain routes, trips,<br/>vehicles, seat maps, users,<br/>notifications, route<br/>optimization"| system
+
+  cashier["Cashier<br/><br/>Receive end-of-shift cash<br/>from drivers, verify<br/>ticket totals, record<br/>settlement differences"]
+  class cashier actor;
+  cashier <-->|"Receive cash from drivers,<br/>verify sold seats versus<br/>collected amount, record<br/>handover result"| system
+
+  accountant["Accountant<br/><br/>Review daily revenue,<br/>reconcile cash/bank<br/>transfer records, export<br/>finance reports"]
+  class accountant actor;
+  accountant <-->|"Verify payment records, monitor<br/>cash and transfer totals, close<br/>daily report"| system
+
+  manager["Manager<br/><br/>View business KPIs,<br/>approve operational rules,<br/>monitor route performance<br/>and exceptions"]
+  class manager actor;
+  manager <-->|"Read-only overview of KPIs,<br/>occupancy, revenue, route<br/>utilization, exception logs"| system
+      </div>
+
+      <h4>1.2 Major Components</h4>
+      <div class="grid-2">
+        <div class="card">
+          <h4>Passenger Booking Portal</h4>
+          <p>Supports trip search, trip detail viewing, seat selection, booking creation, booking lookup, and cancellation within policy.</p>
+        </div>
+        <div class="card">
+          <h4>Operations and Scheduling Console</h4>
+          <p>Supports route and stop management, vehicle and seat layout setup, trip publication, dispatch updates, and trip exception handling.</p>
+        </div>
+        <div class="card">
+          <h4>Driver Execution Workspace</h4>
+          <p>Supports manifest viewing, stop sequence review, boarding/no-show updates, and driver cash settlement submission.</p>
+        </div>
+        <div class="card">
+          <h4>Finance and Governance Module</h4>
+          <p>Supports cashier settlement, accountant reconciliation, dashboard reporting, optimization history, and audit traceability.</p>
+        </div>
+      </div>
+
+      <h3 id="user-requirements">2. User Requirements</h3>
+      <h4>2.1 Actors</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Actor</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Passenger</td>
+            <td>Registers an account, searches trips, selects seats, creates and reviews bookings, and receives notifications.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Driver</td>
+            <td>Views assigned trips, follows stop sequence, marks boarding status, and submits collected cash for completed trips.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Admin / Operator</td>
+            <td>Maintains routes, stops, vehicles, schedules trips, assigns drivers, manages bookings, and runs optimization.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Cashier</td>
+            <td>Receives cash from drivers, confirms actual handover amounts, and records settlement discrepancies.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Accountant</td>
+            <td>Verifies bank transfers, reviews reconciliation reports, and closes daily finance review.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Manager</td>
+            <td>Views KPI dashboards, route performance, finance exceptions, and governance reports in read-only mode.</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>System</td>
+            <td>Performs automated validations, notifications, audit logging, concurrency protection, and optimization processing.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>2.2 Use Cases</h4>
+      <h4>2.2.1 Diagram</h4>
+      <div class="mermaid">
+flowchart LR
+  passenger([Passenger]) --> uc1((Search Trips))
+  passenger --> uc2((Book Seats))
+  passenger --> uc3((View My Bookings))
+  passenger --> uc4((Cancel Booking))
+
+  admin([Admin / Operator]) --> uc5((Manage Routes & Stops))
+  admin --> uc6((Publish Trip))
+  admin --> uc7((Manage Dispatch))
+  admin --> uc8((Run Route Optimization))
+
+  driver([Driver]) --> uc9((View Manifest))
+  driver --> uc10((Update Boarding))
+  driver --> uc11((Submit Settlement))
+
+  cashier([Cashier]) --> uc12((Confirm Cash Settlement))
+  accountant([Accountant]) --> uc13((Verify Transfer))
+  accountant --> uc14((Review Daily Reconciliation))
+  manager([Manager]) --> uc15((View KPI & Governance Reports))
+
+  uc2 --> uc16((Validate Seat Availability))
+  uc6 --> uc17((Validate Driver/Vehicle Availability))
+  uc11 --> uc18((Calculate Discrepancy))
+  uc8 --> uc19((Save Optimization History))
+      </div>
+
+      <h4>2.2.2 Descriptions</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Group Function</th>
+            <th>Use Case</th>
+            <th>Actors</th>
+            <th>Use Case Description & Main Flow</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>UC-001</td>
+            <td>Identity and Access</td>
+            <td>Register Passenger Account</td>
+            <td>Passenger</td>
+            <td>Passenger enters full name, phone, email, and password. System validates uniqueness and creates a <code>PASSENGER</code> account.</td>
+          </tr>
+          <tr>
+            <td>UC-021</td>
+            <td>Trip Scheduling</td>
+            <td>Create Draft Trip</td>
+            <td>Admin</td>
+            <td>Admin selects route, vehicle, driver, departure time, and price. System creates the trip and generates the seat map from the vehicle layout.</td>
+          </tr>
+          <tr>
+            <td>UC-031</td>
+            <td>Passenger Booking</td>
+            <td>Search Trips</td>
+            <td>Passenger</td>
+            <td>Passenger searches by origin, destination, date, and seat count. System returns only eligible future trips with remaining capacity.</td>
+          </tr>
+          <tr>
+            <td>UC-040</td>
+            <td>Passenger Booking</td>
+            <td>Confirm Booking</td>
+            <td>Passenger, System</td>
+            <td>System re-checks cutoff, seat availability, and stop order inside a transaction, then generates a unique booking code and notification.</td>
+          </tr>
+          <tr>
+            <td>UC-062</td>
+            <td>Driver Execution</td>
+            <td>View Trip Manifest</td>
+            <td>Driver</td>
+            <td>Driver opens the assigned trip and sees passenger list, seat numbers, stop sequence, and cash expectations.</td>
+          </tr>
+          <tr>
+            <td>UC-071</td>
+            <td>Boarding</td>
+            <td>Mark Passenger as Boarded</td>
+            <td>Driver</td>
+            <td>Driver updates a passenger boarding state. System updates manifest counters and operational status.</td>
+          </tr>
+          <tr>
+            <td>UC-115</td>
+            <td>Finance</td>
+            <td>Submit Driver Settlement</td>
+            <td>Driver</td>
+            <td>After trip completion, driver submits expected amount, actual cash handed over, and a note when needed.</td>
+          </tr>
+          <tr>
+            <td>UC-123</td>
+            <td>Cashier Settlement</td>
+            <td>Confirm Actual Cash Received</td>
+            <td>Cashier</td>
+            <td>Cashier counts money, confirms the final amount, and records matched/short/excess result.</td>
+          </tr>
+          <tr>
+            <td>UC-136</td>
+            <td>Reconciliation</td>
+            <td>Verify Bank Transfer</td>
+            <td>Accountant</td>
+            <td>Accountant reviews reference information and marks a manual transfer as verified or rejected.</td>
+          </tr>
+          <tr>
+            <td>UC-161</td>
+            <td>Optimization</td>
+            <td>Run Optimization</td>
+            <td>Admin</td>
+            <td>System evaluates a future trip with active bookings, suggests a stop sequence, and records before/after metrics for approval.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small">The full use case catalog is maintained in <code>specs/001-shuttle-ops-platform/use-cases.md</code> and contains approximately 200 use cases across 4 iterations.</p>
+
+      <h3 id="software-features">3. Software Features</h3>
+      <h4>3.1 Functional Overview</h4>
+      <p>The software is organized around a booking-to-operation-to-finance lifecycle with role-based interfaces and supporting automation.</p>
+
+      <h4>3.1.1 Screen / Module Flow</h4>
+      <div class="mermaid">
+flowchart TD
+  A[Public Home / Search] --> B[Trip Results]
+  B --> C[Trip Detail & Seat Map]
+  C --> D[Checkout / Booking Form]
+  D --> E[Booking Success]
+  E --> F[My Bookings]
+
+  G[Admin Dashboard] --> H[Master Data]
+  G --> I[Trip Scheduling]
+  G --> J[Dispatch Board]
+  G --> K[Optimization]
+  G --> L[Reports]
+
+  M[Driver Trip List] --> N[Manifest]
+  N --> O[Boarding & Stop Execution]
+  O --> P[Settlement Submission]
+
+  Q[Cashier Settlement Queue] --> R[Settlement Detail]
+  S[Accountant Reconciliation] --> T[Transfer Verification]
+      </div>
+
+      <h4>3.1.2 Screen Descriptions</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Feature</th>
+            <th>Screen / Module</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Passenger Booking</td>
+            <td>Trip Search</td>
+            <td>Allows passenger to enter route, date, and seat count, then displays eligible future trips.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Passenger Booking</td>
+            <td>Trip Detail & Seat Map</td>
+            <td>Shows trip information, stops, remaining seats, and seat selection UI.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Passenger Booking</td>
+            <td>Checkout / Booking Form</td>
+            <td>Captures contact info, passenger names, pickup/dropoff per seat, and payment method declaration.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Operations</td>
+            <td>Admin Dashboard</td>
+            <td>Provides overview cards for trips, bookings, occupancy, and operational alerts.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Scheduling</td>
+            <td>Route / Stop / Vehicle Management</td>
+            <td>Maintains approved stops, routes, stop order, vehicles, and seat layouts.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Scheduling</td>
+            <td>Trip Scheduling</td>
+            <td>Creates trips, assigns drivers/vehicles, sets price, and opens or closes booking.</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Dispatch</td>
+            <td>Dispatch Board</td>
+            <td>Tracks today’s operations by route and status and highlights delays or intervention cases.</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Driver Execution</td>
+            <td>Manifest & Boarding</td>
+            <td>Shows passenger manifest, stop sequence, and boarding/no-show actions.</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Finance</td>
+            <td>Settlement Queue</td>
+            <td>Lets cashier review driver-submitted settlements and confirm actual cash received.</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Finance</td>
+            <td>Daily Reconciliation</td>
+            <td>Lets accountant verify transfer claims, review mismatches, and mark finance review complete.</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>Optimization</td>
+            <td>Optimization Review</td>
+            <td>Displays current stop plan, suggested stop order, rationale, and before/after metrics.</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>Governance</td>
+            <td>Audit Log & KPI Reports</td>
+            <td>Shows sensitive action history and management-level route, revenue, and exception dashboards.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>3.1.3 Screen Authorization</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>Screen / Function</th>
+            <th>Passenger</th>
+            <th>Driver</th>
+            <th>Cashier</th>
+            <th>Accountant</th>
+            <th>Admin</th>
+            <th>Manager</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Trip Search / Booking</td>
+            <td>X</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>My Bookings / Cancel Booking</td>
+            <td>X</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Route / Stop / Vehicle Management</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Trip Scheduling / Status Update</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Dispatch Board</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td>X (read-only)</td>
+          </tr>
+          <tr>
+            <td>Driver Manifest / Boarding</td>
+            <td></td>
+            <td>X</td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Settlement Queue / Confirm Cash</td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td></td>
+            <td>X</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Daily Reconciliation / Verify Transfer</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td>X</td>
+            <td>X (read-only)</td>
+          </tr>
+          <tr>
+            <td>Optimization Run / Apply Result</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td>X (view only)</td>
+          </tr>
+          <tr>
+            <td>KPI Dashboard / Governance Reports</td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td>X</td>
+            <td>X</td>
+            <td>X</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>3.1.4 Non-Screen Functions</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Feature</th>
+            <th>System Function</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Authentication</td>
+            <td>JWT Token Issuance</td>
+            <td>Issues secure access tokens after successful login and enforces role-based authorization on protected APIs.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Booking</td>
+            <td>Atomic Seat Reservation</td>
+            <td>Ensures only one booking succeeds when multiple users try to reserve the same seat concurrently.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Notification</td>
+            <td>Booking and Trip Event Notification</td>
+            <td>Creates in-app and email notification records for confirmation, cancellation, delay, or reassignment events.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Validation</td>
+            <td>Driver / Vehicle Overlap Validation</td>
+            <td>Rejects overlapping schedule assignments before a trip is published.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Finance</td>
+            <td>Settlement Calculation</td>
+            <td>Derives expected cash totals and discrepancy amounts for completed trips.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Reconciliation</td>
+            <td>Daily Finance Aggregation</td>
+            <td>Builds route/date/payment summary views and highlights unresolved discrepancies or missing transfer verification.</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Optimization</td>
+            <td>AI Stop Sequence Suggestion</td>
+            <td>Computes a suggested trip stop order and records explainable before/after metrics for approval.</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Governance</td>
+            <td>Audit Logging</td>
+            <td>Writes immutable records for security-sensitive and financially sensitive actions such as role changes or settlement confirmation.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h4>3.1.5 Entity Relationship Diagram</h4>
+      <div class="mermaid">
+erDiagram
+    USERS ||--o{ TRIPS : drives
+    USERS ||--o{ BOOKINGS : makes
+    USERS ||--o{ NOTIFICATIONS : receives
+    USERS ||--o{ CASH_SETTLEMENTS : submits
+    USERS ||--o{ CASH_SETTLEMENTS : confirms
+    USERS ||--o{ BANK_TRANSFER_VERIFICATIONS : verifies
+    USERS ||--o{ AUDIT_LOGS : performs
+
+    VEHICLES ||--o{ TRIPS : serves
+    ROUTES ||--o{ ROUTE_STOPS : contains
+    STOPS ||--o{ ROUTE_STOPS : referenced_by
+    ROUTES ||--o{ TRIPS : schedules
+    TRIPS ||--o{ TRIP_STOPS : contains
+    STOPS ||--o{ TRIP_STOPS : referenced_by
+
+    TRIPS ||--o{ BOOKINGS : sells
+    BOOKINGS ||--o{ BOOKING_PASSENGERS : includes
+    STOPS ||--o{ BOOKING_PASSENGERS : pickup_at
+    STOPS ||--o{ BOOKING_PASSENGERS : dropoff_at
+
+    TRIPS ||--o| CASH_SETTLEMENTS : settles
+    BOOKINGS ||--o| BANK_TRANSFER_VERIFICATIONS : verifies
+
+    TRIPS ||--o{ OPTIMIZATION_RUNS : optimized_by
+    TRIPS ||--o{ TRIP_EVENTS : records
+    BOOKINGS ||--o{ NOTIFICATIONS : triggers
+    TRIPS ||--o{ NOTIFICATIONS : triggers
+      </div>
+
+      <h4>Entities Description</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Entity</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>User</td><td>Stores passenger and staff identity, role, status, and contact information.</td></tr>
+          <tr><td>2</td><td>Stop</td><td>Represents an approved pickup/dropoff point.</td></tr>
+          <tr><td>3</td><td>Route</td><td>Defines a service corridor with origin, destination, default fare, and estimated duration.</td></tr>
+          <tr><td>4</td><td>Route Stop</td><td>Defines ordered stops and allowed pickup/dropoff behavior within a route.</td></tr>
+          <tr><td>5</td><td>Vehicle</td><td>Stores vehicle identification and seat layout template.</td></tr>
+          <tr><td>6</td><td>Trip</td><td>Represents a scheduled service instance for a route on a specific date/time.</td></tr>
+          <tr><td>7</td><td>Trip Stop</td><td>Stores planned and actual stop sequence for a trip.</td></tr>
+          <tr><td>8</td><td>Booking</td><td>Commercial reservation record with booking code, payment method, totals, and status.</td></tr>
+          <tr><td>9</td><td>Booking Passenger</td><td>Seat-level passenger record containing seat number, name, and movement data.</td></tr>
+          <tr><td>10</td><td>Trip Event</td><td>Records delay, cancellation, note, reassignment, and other operational events.</td></tr>
+          <tr><td>11</td><td>Cash Settlement</td><td>Stores expected cash, actual handover, cashier confirmation, and discrepancy result per trip.</td></tr>
+          <tr><td>12</td><td>Bank Transfer Verification</td><td>Stores accountant review of manual transfer evidence.</td></tr>
+          <tr><td>13</td><td>Notification</td><td>Represents in-app or email communication triggered by business events.</td></tr>
+          <tr><td>14</td><td>Optimization Run</td><td>Stores route optimization inputs, outputs, metrics, and approval history.</td></tr>
+          <tr><td>15</td><td>Audit Log</td><td>Stores traceable records for sensitive business and security actions.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>3.1.6 Entity Details</h4>
+      <h4>User</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Attribute Name</th>
+            <th>PK</th>
+            <th>Type</th>
+            <th>Mandatory</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>id</td><td>X</td><td>UUID</td><td>Yes</td><td>Primary key.</td></tr>
+          <tr><td>2</td><td>full_name</td><td></td><td>varchar(100)</td><td>Yes</td><td>User display name.</td></tr>
+          <tr><td>3</td><td>phone</td><td></td><td>varchar(20)</td><td>Yes</td><td>Unique phone number.</td></tr>
+          <tr><td>4</td><td>email</td><td></td><td>varchar(255)</td><td>No</td><td>Unique email if provided.</td></tr>
+          <tr><td>5</td><td>password_hash</td><td></td><td>text</td><td>Yes</td><td>Hashed password only.</td></tr>
+          <tr><td>6</td><td>role</td><td></td><td>enum/text</td><td>Yes</td><td><span class="badge">PASSENGER</span><span class="badge">DRIVER</span><span class="badge">CASHIER</span><span class="badge">ACCOUNTANT</span><span class="badge">ADMIN</span><span class="badge">MANAGER</span></td></tr>
+          <tr><td>7</td><td>status</td><td></td><td>enum/text</td><td>Yes</td><td><span class="badge">ACTIVE</span><span class="badge">INACTIVE</span><span class="badge">LOCKED</span></td></tr>
+          <tr><td>8</td><td>created_at</td><td></td><td>timestamptz</td><td>Yes</td><td>Creation timestamp.</td></tr>
+          <tr><td>9</td><td>updated_at</td><td></td><td>timestamptz</td><td>Yes</td><td>Latest update timestamp.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Trip</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Attribute Name</th>
+            <th>PK</th>
+            <th>Type</th>
+            <th>Mandatory</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>id</td><td>X</td><td>UUID</td><td>Yes</td><td>Primary key.</td></tr>
+          <tr><td>2</td><td>route_id</td><td></td><td>UUID</td><td>Yes</td><td>Related route.</td></tr>
+          <tr><td>3</td><td>vehicle_id</td><td></td><td>UUID</td><td>Yes</td><td>Assigned vehicle.</td></tr>
+          <tr><td>4</td><td>driver_id</td><td></td><td>UUID</td><td>Yes</td><td>Assigned driver.</td></tr>
+          <tr><td>5</td><td>departure_time</td><td></td><td>timestamptz</td><td>Yes</td><td>Trip departure time.</td></tr>
+          <tr><td>6</td><td>estimated_arrival_time</td><td></td><td>timestamptz</td><td>No</td><td>Planned arrival time.</td></tr>
+          <tr><td>7</td><td>price</td><td></td><td>numeric(12,2)</td><td>Yes</td><td>Trip fare applied for booking.</td></tr>
+          <tr><td>8</td><td>status</td><td></td><td>enum/text</td><td>Yes</td><td><span class="badge">DRAFT</span><span class="badge">OPEN</span><span class="badge">FULL</span><span class="badge">CLOSED</span><span class="badge">IN_PROGRESS</span><span class="badge">COMPLETED</span><span class="badge">CANCELED</span></td></tr>
+          <tr><td>9</td><td>created_by</td><td></td><td>UUID</td><td>Yes</td><td>User who created the trip.</td></tr>
+          <tr><td>10</td><td>note</td><td></td><td>text</td><td>No</td><td>Operational note.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Booking</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Attribute Name</th>
+            <th>PK</th>
+            <th>Type</th>
+            <th>Mandatory</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>id</td><td>X</td><td>UUID</td><td>Yes</td><td>Primary key.</td></tr>
+          <tr><td>2</td><td>booking_code</td><td></td><td>varchar(40)</td><td>Yes</td><td>Unique booking reference.</td></tr>
+          <tr><td>3</td><td>user_id</td><td></td><td>UUID</td><td>Yes</td><td>Passenger who made the booking.</td></tr>
+          <tr><td>4</td><td>trip_id</td><td></td><td>UUID</td><td>Yes</td><td>Trip being booked.</td></tr>
+          <tr><td>5</td><td>contact_name</td><td></td><td>varchar(100)</td><td>Yes</td><td>Main contact for the booking.</td></tr>
+          <tr><td>6</td><td>contact_phone</td><td></td><td>varchar(20)</td><td>Yes</td><td>Contact phone.</td></tr>
+          <tr><td>7</td><td>total_seats</td><td></td><td>int</td><td>Yes</td><td>Total seats reserved.</td></tr>
+          <tr><td>8</td><td>total_price</td><td></td><td>numeric(12,2)</td><td>Yes</td><td>Total booking value.</td></tr>
+          <tr><td>9</td><td>payment_method</td><td></td><td>enum/text</td><td>Yes</td><td><span class="badge">CASH</span><span class="badge">BANK_TRANSFER</span></td></tr>
+          <tr><td>10</td><td>payment_status</td><td></td><td>enum/text</td><td>Yes</td><td><span class="badge">UNPAID</span><span class="badge">PAID</span><span class="badge">PARTIALLY_PAID</span><span class="badge">PENDING_VERIFICATION</span></td></tr>
+          <tr><td>11</td><td>status</td><td></td><td>enum/text</td><td>Yes</td><td><span class="badge">CONFIRMED</span><span class="badge">CANCELED</span><span class="badge">TRANSFERRED</span><span class="badge">COMPLETED</span></td></tr>
+          <tr><td>12</td><td>created_at</td><td></td><td>timestamptz</td><td>Yes</td><td>Creation time.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Cash Settlement</h4>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Attribute Name</th>
+            <th>PK</th>
+            <th>Type</th>
+            <th>Mandatory</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>id</td><td>X</td><td>UUID</td><td>Yes</td><td>Primary key.</td></tr>
+          <tr><td>2</td><td>trip_id</td><td></td><td>UUID</td><td>Yes</td><td>One settlement per trip in MVP.</td></tr>
+          <tr><td>3</td><td>driver_id</td><td></td><td>UUID</td><td>Yes</td><td>Driver submitting the settlement.</td></tr>
+          <tr><td>4</td><td>cashier_id</td><td></td><td>UUID</td><td>No</td><td>Cashier who confirms handover.</td></tr>
+          <tr><td>5</td><td>expected_cash_amount</td><td></td><td>numeric(12,2)</td><td>Yes</td><td>Calculated from eligible cash bookings.</td></tr>
+          <tr><td>6</td><td>actual_cash_amount</td><td></td><td>numeric(12,2)</td><td>Yes</td><td>Amount declared by driver.</td></tr>
+          <tr><td>7</td><td>cashier_confirmed_amount</td><td></td><td>numeric(12,2)</td><td>No</td><td>Final counted amount.</td></tr>
+          <tr><td>8</td><td>discrepancy_amount</td><td></td><td>numeric(12,2)</td><td>No</td><td>Difference between expected and confirmed actual amount.</td></tr>
+          <tr><td>9</td><td>status</td><td></td><td>enum/text</td><td>Yes</td><td><span class="badge">SUBMITTED</span><span class="badge">MATCHED</span><span class="badge">SHORT</span><span class="badge">EXCESS</span><span class="badge">RETURNED</span></td></tr>
+        </tbody>
+      </table>
+
+      <h4>3.2 Feature Details</h4>
+      <h4>3.2.1 F-01 / Passenger Booking and Seat Reservation</h4>
+      <p><strong>Purpose:</strong> Enable passengers to complete an end-to-end search-to-booking flow for future trips.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Preconditions</td><td>Trip is in <code>OPEN</code> state, departure is in the future, and requested seats are available.</td></tr>
+          <tr><td>Main Flow</td><td>Search trips, open trip detail, view seat map, choose seats, enter contact/passenger information, validate route and cutoff, confirm booking, generate booking code.</td></tr>
+          <tr><td>Alternative Flows</td><td>Seat conflict, cutoff exceeded, trip full, invalid pickup/dropoff order, duplicate contact data.</td></tr>
+          <tr><td>Outputs</td><td>Booking record, booking passenger rows, notification records, updated seat availability.</td></tr>
+          <tr><td>Related Requirements</td><td>FR-002, FR-010, FR-011, FR-012, FR-013, FR-014, FR-017, FR-018.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>3.2.2 F-02 / Trip Scheduling and Publication</h4>
+      <p><strong>Purpose:</strong> Allow operations staff to define service supply and publish bookable trips safely.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Preconditions</td><td>Stops, route, vehicle, and driver master data exist.</td></tr>
+          <tr><td>Main Flow</td><td>Create route or reuse route, assign vehicle and driver, validate overlaps, set price and departure time, generate seat map, publish trip.</td></tr>
+          <tr><td>Alternative Flows</td><td>Driver conflict, vehicle conflict, inactive route, invalid price, route stop setup incomplete.</td></tr>
+          <tr><td>Outputs</td><td>Trip record, trip stop list, initial seat map, published availability for search.</td></tr>
+          <tr><td>Related Requirements</td><td>FR-005, FR-006, FR-007, FR-008, FR-009, FR-021.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>3.2.3 F-03 / Driver Execution and Manifest Control</h4>
+      <p><strong>Purpose:</strong> Support day-of-service execution with passenger manifest and stop operations.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Preconditions</td><td>Driver is assigned to a trip and authenticated.</td></tr>
+          <tr><td>Main Flow</td><td>Open assigned trip, review manifest and stop order, mark boarded/no-show/dropoff, update stop arrival/departure, close trip after service completion.</td></tr>
+          <tr><td>Alternative Flows</td><td>Trip delayed, passenger reassigned, seat change requested, unauthorized boarding edit after closure.</td></tr>
+          <tr><td>Outputs</td><td>Updated boarding statuses, trip event logs, dispatch visibility, final trip status.</td></tr>
+          <tr><td>Related Requirements</td><td>FR-019, FR-020, FR-021, FR-022, FR-037.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>3.2.4 F-04 / Cash Settlement and Reconciliation</h4>
+      <p><strong>Purpose:</strong> Reflect real-world cash collection and finance review.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Preconditions</td><td>Trip is completed and contains eligible cash or transfer bookings.</td></tr>
+          <tr><td>Main Flow</td><td>Driver submits expected/actual cash, cashier confirms counted cash, system derives discrepancy, accountant verifies transfers and reviews the daily finance summary.</td></tr>
+          <tr><td>Alternative Flows</td><td>Settlement submitted too early, insufficient note on discrepancy, transfer evidence rejected, missing cashier confirmation.</td></tr>
+          <tr><td>Outputs</td><td>Settlement record, verification record, reconciliation summary, audit trail.</td></tr>
+          <tr><td>Related Requirements</td><td>FR-023 through FR-028, FR-033, FR-034.</td></tr>
+        </tbody>
+      </table>
+
+      <h4>3.2.5 F-05 / Route Optimization and Governance Analytics</h4>
+      <p><strong>Purpose:</strong> Improve planning efficiency and management supervision using explainable optimization and KPI reporting.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Preconditions</td><td>Trip is future-dated, route graph is complete, and booking demand exists.</td></tr>
+          <tr><td>Main Flow</td><td>Admin reviews trip eligibility, runs optimization, compares before/after metrics, approves result, and manager reviews dashboards and governance reports.</td></tr>
+          <tr><td>Alternative Flows</td><td>Trip already in progress, graph incomplete, no active demand, optimization rejected by admin.</td></tr>
+          <tr><td>Outputs</td><td>Optimization run history, approved stop sequence, KPI refresh, audit and governance visibility.</td></tr>
+          <tr><td>Related Requirements</td><td>FR-029 through FR-036, FR-040.</td></tr>
+        </tbody>
+      </table>
+
+      <h2 id="non-functional-requirements">4. Non-Functional Requirements</h2>
+      <h3>4.1 External Interfaces</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Interface Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>User Interface</td>
+            <td>Responsive web UI for passenger, staff, finance, and management roles using React-based frontend pages.</td>
+          </tr>
+          <tr>
+            <td>API Interface</td>
+            <td>REST-style backend API under <code>/api/v1</code> for auth, trips, bookings, driver actions, cashier settlement, accountant reconciliation, and optimization execution.</td>
+          </tr>
+          <tr>
+            <td>Email Interface</td>
+            <td>Outbound email notification channel for booking confirmation and trip change messages.</td>
+          </tr>
+          <tr>
+            <td>Database Interface</td>
+            <td>PostgreSQL 16 stores transactional and reporting-support data. Prisma 6 is planned as the ORM access layer.</td>
+          </tr>
+          <tr>
+            <td>Reporting / Export</td>
+            <td>Printable or exportable manifests and reconciliation summaries for operations and finance users.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.2 Quality Attributes</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Attribute</th>
+            <th>Requirement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Performance</td>
+            <td>Passenger search-to-booking should complete in under 3 minutes and optimization should return a suggestion within 10 seconds for normal demo data.</td>
+          </tr>
+          <tr>
+            <td>Reliability</td>
+            <td>The system must prevent duplicate seat assignments under concurrency and preserve transaction integrity for bookings and settlements.</td>
+          </tr>
+          <tr>
+            <td>Security</td>
+            <td>Passwords must be hashed, JWT-based auth must protect APIs, and access must be role-restricted for all protected operations.</td>
+          </tr>
+          <tr>
+            <td>Auditability</td>
+            <td>Security-sensitive and finance-sensitive actions must produce immutable audit records with actor, action, target, and timestamp.</td>
+          </tr>
+          <tr>
+            <td>Usability</td>
+            <td>Driver and admin key tasks should be discoverable and operable with minimal training using clear status labels and role-specific views.</td>
+          </tr>
+          <tr>
+            <td>Maintainability</td>
+            <td>The system should separate booking, dispatch, finance, optimization, and governance concerns in modular backend and frontend components.</td>
+          </tr>
+          <tr>
+            <td>Scalability</td>
+            <td>The MVP targets a single operator but should support growth in trips, bookings, and reporting data without redesigning the core data model.</td>
+          </tr>
+          <tr>
+            <td>Availability</td>
+            <td>Operational users should be able to access current-day trip data quickly enough for live dispatch and boarding workflows.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2 id="requirement-appendix">5. Requirement Appendix</h2>
+      <h3>5.1 Business Rules</h3>
+      <ol>
+        <li>Passengers can self-register only as role <code>PASSENGER</code>; staff accounts are created by admin.</li>
+        <li>Only future trips in <code>OPEN</code> state can be booked.</li>
+        <li>Seat assignment must be unique per trip among active booking passengers.</li>
+        <li>Pickup stop must appear before dropoff stop in the route/trip stop sequence.</li>
+        <li>Driver and vehicle assignments must not overlap in time.</li>
+        <li>Booking cancellation must obey cutoff policy and must be rejected after trip start.</li>
+        <li>Only completed trips can enter settlement submission.</li>
+        <li>Expected cash is derived only from eligible cash-payable seats and valid booking states.</li>
+        <li>Managers have read-only access and must not change configuration or transactional data.</li>
+        <li>Optimization can run only for future trips with complete stop graph data and active demand.</li>
+      </ol>
+
+      <h3>5.2 Common Requirements</h3>
+      <ul>
+        <li>Primary stack: TypeScript 5, React 19, Vite 6, Tailwind CSS 4, NestJS 11, Prisma 6, PostgreSQL 16.</li>
+        <li>The MVP is a single-operator product and is not a marketplace.</li>
+        <li>Manual bank transfer and cash are in scope; automated online payment gateway is out of scope.</li>
+        <li>Responsive web delivery is preferred over separate mobile apps in the MVP.</li>
+        <li>Live GPS tracking, live traffic rerouting, automated refunds, and arbitrary pickup optimization are out of scope.</li>
+      </ul>
+
+      <h3>5.3 Application Messages List</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Message</th>
+            <th>Trigger</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>MSG-001</td><td>Booking confirmed successfully.</td><td>Booking transaction completes.</td></tr>
+          <tr><td>MSG-002</td><td>Selected seat is no longer available.</td><td>Concurrent seat conflict is detected.</td></tr>
+          <tr><td>MSG-003</td><td>Booking cannot be created after cutoff time.</td><td>Passenger attempts booking too close to departure.</td></tr>
+          <tr><td>MSG-004</td><td>Driver assignment conflicts with another trip.</td><td>Admin assigns driver to overlapping schedule.</td></tr>
+          <tr><td>MSG-005</td><td>Vehicle assignment conflicts with another trip.</td><td>Admin assigns vehicle to overlapping schedule.</td></tr>
+          <tr><td>MSG-006</td><td>Booking canceled successfully.</td><td>Valid cancellation within policy.</td></tr>
+          <tr><td>MSG-007</td><td>Settlement cannot be submitted before trip completion.</td><td>Driver submits cash settlement early.</td></tr>
+          <tr><td>MSG-008</td><td>Cash discrepancy recorded and pending review.</td><td>Cashier confirms short/excess amount.</td></tr>
+          <tr><td>MSG-009</td><td>Bank transfer verified successfully.</td><td>Accountant verifies transfer evidence.</td></tr>
+          <tr><td>MSG-010</td><td>Optimization result saved and awaiting approval.</td><td>Optimization execution returns a suggestion.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>5.4 Other Requirements</h3>
+      <ul>
+        <li>Success criteria include: search-to-booking under 3 minutes, trip publication under 3 minutes, duplicate seat rejection in all tested race scenarios, and optimization response under 10 seconds for demo data.</li>
+        <li>The documentation baseline also requires approximately 200 use cases mapped across four implementation iterations for planning traceability.</li>
+        <li>Reference artifacts for this SRS are the repository files <code>PRODUCT_SPEC.md</code>, <code>specs/001-shuttle-ops-platform/spec.md</code>, <code>use-cases.md</code>, <code>business-flows.md</code>, <code>data-model.md</code>, and the generated context diagram.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      themeVariables: {
+        primaryColor: "#dbf4ef",
+        primaryTextColor: "#1f2937",
+        primaryBorderColor: "#0f766e",
+        lineColor: "#6b7280",
+        secondaryColor: "#fff7ed",
+        tertiaryColor: "#eff6ff",
+        fontFamily: "Segoe UI, Tahoma, Geneva, Verdana, sans-serif"
+      }
+    });
+  </script>
+</body>
+</html>

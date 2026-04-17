@@ -1,0 +1,32 @@
+---
+title: System Context Diagram
+---
+flowchart LR
+  classDef actor fill:#FFF4DB,stroke:#B7791F,color:#5B3416,stroke-width:1px;
+  classDef system fill:#DBEAFE,stroke:#1D4ED8,color:#1E3A8A,stroke-width:2px;
+  system["AI-powered Interprovincial<br/>Shuttle Booking and Route<br/>Optimization System"]
+  class system system;
+
+  passenger["Passenger<br/><br/>Search trips, choose<br/>seats, book tickets,<br/>receive confirmation,<br/>review bookings"]
+  class passenger actor;
+  passenger <-->|"Search, book, cancel within<br/>policy, review notifications and<br/>booking history"| system
+
+  driver["Driver<br/><br/>View assigned trip<br/>information and passenger<br/>manifest, know<br/>pickup/dropoff sequence,<br/>record collected cash if<br/>required"]
+  class driver actor;
+  driver <-->|"View assigned trip, passenger<br/>manifest, trip stops, confirm<br/>boarding, submit collected cash<br/>summary"| system
+
+  admin_operator["Admin/Operator<br/><br/>Create routes and trips,<br/>assign vehicles and<br/>drivers, monitor bookings,<br/>run route optimization,<br/>manage operations"]
+  class admin_operator actor;
+  admin_operator <-->|"Maintain routes, trips,<br/>vehicles, seat maps, users,<br/>notifications, route<br/>optimization"| system
+
+  cashier["Cashier<br/><br/>Receive end-of-shift cash<br/>from drivers, verify<br/>ticket totals, record<br/>settlement differences"]
+  class cashier actor;
+  cashier <-->|"Receive cash from drivers,<br/>verify sold seats versus<br/>collected amount, record<br/>handover result"| system
+
+  accountant["Accountant<br/><br/>Review daily revenue,<br/>reconcile cash/bank<br/>transfer records, export<br/>finance reports"]
+  class accountant actor;
+  accountant <-->|"Verify payment records, monitor<br/>cash and transfer totals, close<br/>daily report"| system
+
+  manager["Manager<br/><br/>View business KPIs,<br/>approve operational rules,<br/>monitor route performance<br/>and exceptions"]
+  class manager actor;
+  manager <-->|"Read-only overview of KPIs,<br/>occupancy, revenue, route<br/>utilization, exception logs"| system

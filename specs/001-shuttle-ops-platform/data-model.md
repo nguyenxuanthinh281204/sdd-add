@@ -15,16 +15,23 @@ The data model is divided into five bounded areas:
 ```mermaid
 erDiagram
     USERS ||--o{ TRIPS : drives
+    USERS ||--o{ TRIPS : creates
     USERS ||--o{ BOOKINGS : makes
+    USERS ||--o{ TRIP_EVENTS : records
     USERS ||--o{ NOTIFICATIONS : receives
     USERS ||--o{ CASH_SETTLEMENTS : submits
-    USERS ||--o{ CASH_SETTLEMENTS : confirms
-    USERS ||--o{ BANK_TRANSFER_VERIFICATIONS : verifies
+    USERS o|--o{ CASH_SETTLEMENTS : confirms
+    USERS o|--o{ BANK_TRANSFER_VERIFICATIONS : verifies
+    USERS o|--o{ OPTIMIZATION_RUNS : accepts
     USERS ||--o{ AUDIT_LOGS : performs
 
+    STOPS ||--o{ ROUTES : origin_of
+    STOPS ||--o{ ROUTES : destination_of
     VEHICLES ||--o{ TRIPS : serves
     ROUTES ||--o{ ROUTE_STOPS : contains
     STOPS ||--o{ ROUTE_STOPS : referenced_by
+    STOPS ||--o{ STOP_TRAVEL_MATRIX : origin_of
+    STOPS ||--o{ STOP_TRAVEL_MATRIX : destination_of
     ROUTES ||--o{ TRIPS : schedules
     TRIPS ||--o{ TRIP_STOPS : contains
     STOPS ||--o{ TRIP_STOPS : referenced_by
@@ -39,8 +46,8 @@ erDiagram
 
     TRIPS ||--o{ OPTIMIZATION_RUNS : optimized_by
     TRIPS ||--o{ TRIP_EVENTS : records
-    BOOKINGS ||--o{ NOTIFICATIONS : triggers
-    TRIPS ||--o{ NOTIFICATIONS : triggers
+    BOOKINGS o|--o{ NOTIFICATIONS : references
+    TRIPS o|--o{ NOTIFICATIONS : references
 ```
 
 ## Core Entity Catalog
@@ -52,7 +59,7 @@ erDiagram
 | `id` | UUID | Primary key |
 | `full_name` | varchar(100) | Required |
 | `phone` | varchar(20) | Unique |
-| `email` | varchar(255) | Unique |
+| `email` | citext | Unique, case-insensitive |
 | `password_hash` | text | Server-generated only |
 | `role` | enum/text | `PASSENGER`, `DRIVER`, `CASHIER`, `ACCOUNTANT`, `ADMIN`, `MANAGER` |
 | `status` | enum/text | `ACTIVE`, `INACTIVE`, `LOCKED` |
@@ -72,6 +79,7 @@ erDiagram
 | `latitude` | numeric(9,6) | Optional for map support |
 | `longitude` | numeric(9,6) | Optional for map support |
 | `status` | enum/text | `ACTIVE`, `INACTIVE` |
+| `updated_at` | timestamptz | Audit field |
 
 ### Routes
 
@@ -85,6 +93,7 @@ erDiagram
 | `base_price` | numeric(12,2) | Default fare |
 | `estimated_duration_min` | int | Planning field |
 | `status` | enum/text | `ACTIVE`, `INACTIVE` |
+| `updated_at` | timestamptz | Audit field |
 
 ### Route Stops
 
@@ -98,6 +107,18 @@ erDiagram
 | `dropoff_allowed` | boolean | Business rule |
 | `standard_offset_min` | int | Planned timing offset |
 
+### Stop Travel Matrix
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `id` | UUID | Primary key |
+| `origin_stop_id` | UUID | FK to `stops` |
+| `destination_stop_id` | UUID | FK to `stops` |
+| `distance_km` | numeric(10,2) | Optimization and reporting input |
+| `estimated_duration_min` | int | Optimization input |
+| `is_active` | boolean | Controls whether the pair is eligible |
+| `updated_at` | timestamptz | Audit field |
+
 ### Vehicles
 
 | Field | Type | Notes |
@@ -109,6 +130,7 @@ erDiagram
 | `seat_capacity` | int | Required |
 | `seat_layout_json` | jsonb | Seat positions, row/column, block flags |
 | `status` | enum/text | `ACTIVE`, `INACTIVE`, `MAINTENANCE` |
+| `updated_at` | timestamptz | Audit field |
 
 ### Trips
 
@@ -119,11 +141,14 @@ erDiagram
 | `vehicle_id` | UUID | FK to `vehicles` |
 | `driver_id` | UUID | FK to `users` |
 | `departure_time` | timestamptz | Required |
-| `estimated_arrival_time` | timestamptz | Planning field |
+| `estimated_arrival_time` | timestamptz | Required |
 | `price` | numeric(12,2) | Can override route price |
+| `available_seats` | int | Cached availability for fast listing |
 | `status` | enum/text | `DRAFT`, `OPEN`, `FULL`, `CLOSED`, `IN_PROGRESS`, `COMPLETED`, `CANCELED` |
 | `created_by` | UUID | FK to `users` |
 | `note` | text | Ops note |
+| `service_window` | tstzrange | Generated range for overlap prevention |
+| `updated_at` | timestamptz | Audit field |
 
 ### Trip Stops
 
@@ -134,6 +159,7 @@ erDiagram
 | `stop_id` | UUID | FK to `stops` |
 | `sequence_no` | int | Unique within trip |
 | `planned_arrival_time` | timestamptz | Optional |
+| `planned_departure_time` | timestamptz | Optional |
 | `actual_arrival_time` | timestamptz | Optional |
 | `actual_departure_time` | timestamptz | Optional |
 | `optimized_by_ai` | boolean | True if sequence was optimized |
@@ -153,8 +179,11 @@ erDiagram
 | `total_price` | numeric(12,2) | Derived |
 | `payment_method` | enum/text | `CASH`, `BANK_TRANSFER` |
 | `payment_status` | enum/text | `UNPAID`, `PAID`, `PARTIALLY_PAID`, `PENDING_VERIFICATION` |
-| `status` | enum/text | `CONFIRMED`, `CANCELED`, `TRANSFERRED`, `COMPLETED` |
+| `status` | enum/text | `PENDING_CONFIRMATION`, `CONFIRMED`, `CANCELED`, `TRANSFERRED`, `COMPLETED` |
+| `canceled_at` | timestamptz | Required when booking is canceled |
+| `cancellation_reason` | text | Required when booking is canceled |
 | `created_at` | timestamptz | Audit field |
+| `updated_at` | timestamptz | Audit field |
 
 ### Booking Passengers
 
@@ -165,13 +194,16 @@ seat-passenger record.
 | --- | --- | --- |
 | `id` | UUID | Primary key |
 | `booking_id` | UUID | FK to `bookings` |
+| `trip_id` | UUID | Copied from booking for seat uniqueness and fast filtering |
 | `seat_number` | varchar(10) | Unique per trip among active passengers |
 | `passenger_name` | varchar(100) | Required |
 | `pickup_stop_id` | UUID | FK to `stops` |
 | `dropoff_stop_id` | UUID | FK to `stops` |
 | `fare_amount` | numeric(12,2) | Seat-level fare |
+| `passenger_status` | enum/text | `ACTIVE`, `CANCELED`, `TRANSFERRED`, `COMPLETED` |
 | `boarding_status` | enum/text | `PENDING`, `BOARDED`, `NO_SHOW`, `DROPPED_OFF` |
 | `payment_status` | enum/text | `UNPAID`, `PAID`, `WAIVED` |
+| `updated_at` | timestamptz | Audit field |
 
 ### Trip Events
 
@@ -181,6 +213,7 @@ seat-passenger record.
 | `trip_id` | UUID | FK to `trips` |
 | `event_type` | enum/text | Delay, cancel, reassign, note, etc. |
 | `summary` | text | Human-readable text |
+| `metadata_json` | jsonb | Optional structured payload |
 | `created_by` | UUID | FK to `users` |
 | `created_at` | timestamptz | Audit field |
 
@@ -197,9 +230,11 @@ seat-passenger record.
 | `cashier_confirmed_amount` | numeric(12,2) | Final counted amount |
 | `discrepancy_amount` | numeric(12,2) | Derived |
 | `status` | enum/text | `SUBMITTED`, `MATCHED`, `SHORT`, `EXCESS`, `RETURNED` |
+| `discrepancy_reason` | text | Required when discrepancy is non-zero |
 | `driver_submitted_at` | timestamptz | Required after submit |
 | `cashier_confirmed_at` | timestamptz | Optional |
-| `note` | text | Required on discrepancy |
+| `note` | text | Optional settlement note |
+| `updated_at` | timestamptz | Audit field |
 
 ### Bank Transfer Verifications
 
@@ -212,6 +247,7 @@ seat-passenger record.
 | `reference_code` | varchar(80) | Transfer evidence |
 | `status` | enum/text | `PENDING`, `VERIFIED`, `REJECTED` |
 | `note` | text | Optional |
+| `updated_at` | timestamptz | Audit field |
 
 ### Notifications
 
@@ -227,6 +263,7 @@ seat-passenger record.
 | `message` | text | Required |
 | `status` | enum/text | `PENDING`, `SENT`, `FAILED` |
 | `sent_at` | timestamptz | Optional |
+| `failure_reason` | text | Optional delivery error details |
 
 ### Optimization Runs
 
@@ -242,6 +279,7 @@ seat-passenger record.
 | `time_before_min` | int | Optional |
 | `time_after_min` | int | Optional |
 | `accepted_by` | UUID | FK to `users` |
+| `accepted_at` | timestamptz | Required when accepted |
 | `created_at` | timestamptz | Audit field |
 
 ### Audit Logs
@@ -268,11 +306,11 @@ Alternative path:
 
 ### Booking Status
 
-`CONFIRMED -> COMPLETED`
+`PENDING_CONFIRMATION -> CONFIRMED -> COMPLETED`
 
 Alternative paths:
 
-- `CONFIRMED -> CANCELED`
+- `PENDING_CONFIRMATION/CONFIRMED -> CANCELED`
 - `CONFIRMED -> TRANSFERRED`
 
 ### Settlement Status
@@ -291,11 +329,17 @@ Alternative paths:
 - `vehicles.plate_number` must be unique.
 - `routes.origin_stop_id` must differ from `routes.destination_stop_id`.
 - `route_stops.stop_order` must be unique within one route.
+- `stop_travel_matrix` must be unique per origin/destination pair.
 - `trip_stops.sequence_no` must be unique within one trip.
+- Trips must have `estimated_arrival_time > departure_time`.
+- Driver and vehicle schedules must not overlap for trips that are operationally active.
 - `bookings.booking_code` must be unique.
 - Seat uniqueness must be enforced per trip for active booking passengers.
 - Booking passenger `pickup_stop_id` must come before `dropoff_stop_id` in the
   trip or route stop order.
+- `booking_passengers.trip_id` must match the parent booking trip via composite FK.
 - `cash_settlements.trip_id` is unique for MVP.
 - Negative finance amounts are invalid.
+- Settlement discrepancy must equal `actual_cash_amount - expected_cash_amount`.
+- Verified or rejected bank transfers must record both verifier and verification timestamp.
 - Only eligible roles may write finance and governance data.
