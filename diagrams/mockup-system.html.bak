@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Shuttle Booking System Mockup</title>
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --paper: #fffdf8;
+      --panel: rgba(255, 252, 246, 0.96);
+      --ink: #241f17;
+      --muted: #6b6357;
+      --line: #d8cfbf;
+      --line-strong: #bfae90;
+      --accent: #1f6f5f;
+      --accent-soft: #d7ede8;
+      --warm: #8b5e34;
+      --warm-soft: #f5e7d6;
+      --danger: #9a3d33;
+      --danger-soft: #f7dfdb;
+      --ok: #21633c;
+      --ok-soft: #dceee2;
+      --info: #265d88;
+      --info-soft: #ddeaf5;
+      --violet: #59408b;
+      --violet-soft: #e8e0f7;
+      --shadow: 0 22px 60px rgba(55, 40, 20, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      background:
+        linear-gradient(rgba(120, 110, 90, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 110, 90, 0.05) 1px, transparent 1px),
+        radial-gradient(circle at top left, rgba(31, 111, 95, 0.10), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(139, 94, 52, 0.10), transparent 28%),
+        var(--bg);
+      background-size: 16px 16px, 16px 16px, auto, auto, auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid rgba(191, 174, 144, 0.7);
+      border-radius: 32px;
+      background:
+        linear-gradient(135deg, rgba(255, 252, 246, 0.98), rgba(246, 239, 226, 0.94)),
+        var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -120px -120px auto;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(31, 111, 95, 0.15), transparent 66%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(31, 111, 95, 0.22);
+      border-radius: 999px;
+      background: rgba(31, 111, 95, 0.08);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      max-width: 980px;
+      font-size: clamp(34px, 4.7vw, 56px);
+      line-height: 1.02;
+    }
+
+    .hero-text {
+      max-width: 980px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.68;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.8fr);
+      gap: 20px;
+      margin-top: 24px;
+    }
+
+    .hero-panel,
+    .section,
+    .screen,
+    .artifact,
+    .card,
+    .table-card,
+    .phone-shell,
+    .shell {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel {
+      border-radius: var(--radius-xl);
+      padding: 20px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .metric {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.66);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tag-cloud,
+    .pill-row,
+    .toolbar,
+    .tab-row,
+    .legend,
+    .chip-list,
+    .action-row,
+    .kpi-grid,
+    .trip-meta,
+    .seat-legend,
+    .timeline,
+    .status-row,
+    .inline-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill,
+    .mini-pill,
+    .nav-pill,
+    .tab,
+    .status,
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 34px;
+      padding: 0 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.84);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .pill strong,
+    .nav-pill strong {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .accent {
+      background: var(--accent-soft);
+      border-color: rgba(31, 111, 95, 0.28);
+      color: var(--accent);
+    }
+
+    .warm {
+      background: var(--warm-soft);
+      border-color: rgba(139, 94, 52, 0.28);
+      color: var(--warm);
+    }
+
+    .ok {
+      background: var(--ok-soft);
+      border-color: rgba(33, 99, 60, 0.26);
+      color: var(--ok);
+    }
+
+    .danger {
+      background: var(--danger-soft);
+      border-color: rgba(154, 61, 51, 0.28);
+      color: var(--danger);
+    }
+
+    .info {
+      background: var(--info-soft);
+      border-color: rgba(38, 93, 136, 0.25);
+      color: var(--info);
+    }
+
+    .violet {
+      background: var(--violet-soft);
+      border-color: rgba(89, 64, 139, 0.24);
+      color: var(--violet);
+    }
+
+    .role-nav {
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 28px;
+      padding: 14px;
+      border: 1px solid rgba(191, 174, 144, 0.7);
+      border-radius: 20px;
+      background: rgba(255, 252, 246, 0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(55, 40, 20, 0.08);
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--line-strong);
+      transform: translateY(-1px);
+    }
+
+    .section {
+      margin-top: 26px;
+      padding: 22px;
+      border-radius: var(--radius-xl);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .section p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .layout-2,
+    .layout-3,
+    .admin-grid,
+    .finance-grid,
+    .ops-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .layout-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .layout-3,
+    .admin-grid,
+    .finance-grid,
+    .ops-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .screen,
+    .artifact,
+    .card,
+    .table-card,
+    .shell,
+    .phone-shell {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .screen-header,
+    .artifact-header,
+    .card-header,
+    .shell-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .screen-title,
+    .artifact-title,
+    .card-title {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .screen-body,
+    .artifact-body,
+    .card-body,
+    .shell-body {
+      padding: 16px;
+    }
+
+    .grid-note {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .search-bar,
+    .filter-grid,
+    .form-grid,
+    .checkout-grid,
+    .trip-form-grid,
+    .settlement-grid,
+    .recon-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .search-bar {
+      grid-template-columns: 1.1fr 1.1fr 0.8fr 0.65fr auto;
+    }
+
+    .filter-grid,
+    .trip-form-grid,
+    .settlement-grid,
+    .recon-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .form-grid,
+    .checkout-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field,
+    .mini-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label,
+    .mini-field label,
+    .table-caption {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .input,
+    .textarea,
+    .select,
+    .toggle {
+      min-height: 44px;
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    .button,
+    .ghost,
+    .danger-button,
+    .soft-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .soft-button {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(31, 111, 95, 0.24);
+    }
+
+    .danger-button {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(154, 61, 51, 0.22);
+    }
+
+    .trip-card-list,
+    .booking-list,
+    .manifest-list,
+    .stop-list,
+    .queue-list,
+    .report-list,
+    .notification-list,
+    .audit-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .trip-card,
+    .booking-item,
+    .manifest-item,
+    .stop-item,
+    .queue-item,
+    .report-item,
+    .notification-item,
+    .audit-item {
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .trip-card h4,
+    .booking-item h4,
+    .report-item h4,
+    .queue-item h4,
+    .audit-item h4,
+    .manifest-item h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .seat-map {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(54px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .seat {
+      display: grid;
+      place-items: center;
+      min-height: 58px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+    }
+
+    .seat.available {
+      background: #edf7f3;
+      border-color: rgba(33, 99, 60, 0.25);
+      color: var(--ok);
+    }
+
+    .seat.selected {
+      background: #d7ede8;
+      border-color: rgba(31, 111, 95, 0.38);
+      color: var(--accent);
+    }
+
+    .seat.booked {
+      background: #f4e2df;
+      border-color: rgba(154, 61, 51, 0.26);
+      color: var(--danger);
+    }
+
+    .seat.blocked {
+      background: #ece8df;
+      color: #746d63;
+      border-style: dashed;
+    }
+
+    .seat.driver {
+      background: #e6e5e2;
+      color: #5c554a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      min-height: 520px;
+    }
+
+    .sidebar {
+      padding: 18px 16px;
+      border-right: 1px solid var(--line);
+      background:
+        linear-gradient(180deg, rgba(31, 111, 95, 0.07), rgba(255, 255, 255, 0));
+    }
+
+    .sidebar h3 {
+      margin: 0 0 14px;
+      font-size: 18px;
+    }
+
+    .menu {
+      display: grid;
+      gap: 8px;
+    }
+
+    .menu a,
+    .menu span {
+      padding: 11px 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid transparent;
+    }
+
+    .menu .active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(31, 111, 95, 0.2);
+    }
+
+    .workspace {
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .workspace-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .workspace-top h3 {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    .workspace-top p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .kpi strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .kpi span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .chart {
+      height: 190px;
+      border-radius: 18px;
+      border: 1px dashed var(--line-strong);
+      background:
+        linear-gradient(180deg, rgba(31, 111, 95, 0.08), rgba(31, 111, 95, 0.01)),
+        repeating-linear-gradient(180deg, transparent, transparent 31px, rgba(120, 110, 90, 0.08) 31px, rgba(120, 110, 90, 0.08) 32px),
+        rgba(255, 255, 255, 0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart::before,
+    .chart::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 72%;
+      background: linear-gradient(180deg, rgba(31, 111, 95, 0.12), rgba(31, 111, 95, 0.22));
+      clip-path: polygon(0% 84%, 11% 76%, 24% 71%, 35% 58%, 48% 62%, 58% 47%, 72% 49%, 84% 30%, 100% 12%, 100% 100%, 0 100%);
+    }
+
+    .chart::after {
+      height: 58%;
+      background: linear-gradient(180deg, rgba(139, 94, 52, 0.08), rgba(139, 94, 52, 0.18));
+      clip-path: polygon(0% 86%, 10% 88%, 21% 72%, 37% 70%, 50% 50%, 65% 45%, 80% 26%, 91% 30%, 100% 18%, 100% 100%, 0 100%);
+      mix-blend-mode: multiply;
+    }
+
+    .phone-shell {
+      max-width: 400px;
+      margin: 0 auto;
+      border-radius: 34px;
+      padding: 12px;
+      background: #1f1a16;
+    }
+
+    .phone-screen {
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+
+    .phone-top {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 16px 6px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .phone-content {
+      padding: 16px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .stepper {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .stepper span {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.9);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stepper .active-step {
+      background: var(--accent-soft);
+      border-color: rgba(31, 111, 95, 0.25);
+      color: var(--accent);
+    }
+
+    .note-box,
+    .alert,
+    .timeline-card {
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .alert {
+      border-color: rgba(154, 61, 51, 0.22);
+      background: rgba(247, 223, 219, 0.75);
+      color: #6c2a23;
+    }
+
+    .timeline-card {
+      border-color: rgba(31, 111, 95, 0.2);
+      background: rgba(215, 237, 232, 0.5);
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 252, 246, 0.88);
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    @media (max-width: 1280px) {
+      .hero-grid,
+      .layout-2,
+      .layout-3,
+      .admin-grid,
+      .finance-grid,
+      .ops-grid,
+      .search-bar,
+      .filter-grid,
+      .form-grid,
+      .checkout-grid,
+      .trip-form-grid,
+      .settlement-grid,
+      .recon-grid,
+      .kpi-grid,
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .shell {
+        grid-template-columns: 220px minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .page {
+        padding: 18px 14px 44px;
+      }
+
+      .hero,
+      .section {
+        padding: 18px;
+      }
+
+      .hero-grid,
+      .layout-2,
+      .layout-3,
+      .admin-grid,
+      .finance-grid,
+      .ops-grid,
+      .search-bar,
+      .filter-grid,
+      .form-grid,
+      .checkout-grid,
+      .trip-form-grid,
+      .settlement-grid,
+      .recon-grid,
+      .kpi-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header,
+      .workspace-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <span class="eyebrow">Detailed Product Mockup</span>
+      <h1>AI-powered Interprovincial Shuttle Booking and Route Optimization System</h1>
+      <p class="hero-text">
+        This standalone HTML mockup is aligned with the product specification, business flows, use cases, and role design of the shuttle operations platform. It covers the passenger booking journey, back-office trip operations, driver execution, cash settlement, accountant reconciliation, manager reporting, and the explainable optimization workflow for future trips.
+      </p>
+
+      <div class="hero-grid">
+        <div class="hero-panel">
+          <div class="tag-cloud">
+            <span class="pill accent"><strong>MVP Focus</strong> Predefined routes and approved stops</span>
+            <span class="pill warm"><strong>Operator Model</strong> Single shuttle company</span>
+            <span class="pill ok"><strong>Payments</strong> Cash and manual bank transfer</span>
+            <span class="pill info"><strong>Optimization</strong> Explainable stop-order suggestion</span>
+          </div>
+
+          <div class="summary-grid">
+            <div class="metric">
+              <strong>6</strong>
+              <span>Core roles in the system</span>
+            </div>
+            <div class="metric">
+              <strong>12</strong>
+              <span>Business flows represented in UI</span>
+            </div>
+            <div class="metric">
+              <strong>4</strong>
+              <span>Product capability groups</span>
+            </div>
+            <div class="metric">
+              <strong>1</strong>
+              <span>Standalone HTML for demo and review</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <h3 class="card-title">Traceability</h3>
+          <div class="stack">
+            <div class="note-box">
+              <strong>Passenger booking</strong>
+              <span class="grid-note">Search trips, inspect seat map, create booking, review booking history, cancel within cutoff policy.</span>
+            </div>
+            <div class="note-box">
+              <strong>Operations and dispatch</strong>
+              <span class="grid-note">Manage routes, vehicles, trips, occupancy, execution progress, customer service adjustments, and notifications.</span>
+            </div>
+            <div class="note-box">
+              <strong>Finance control</strong>
+              <span class="grid-note">Driver cash collection, cashier handover confirmation, discrepancy handling, accountant reconciliation, transfer verification.</span>
+            </div>
+            <div class="note-box">
+              <strong>Optimization and governance</strong>
+              <span class="grid-note">Run explainable route optimization for future trips and surface KPI, discrepancy, and exception reports to management.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="role-nav">
+      <a class="nav-pill accent" href="#passenger"><strong>PASSENGER</strong> Search, seat map, checkout</a>
+      <a class="nav-pill warm" href="#admin"><strong>ADMIN</strong> Trips, dispatch, optimization</a>
+      <a class="nav-pill violet" href="#driver"><strong>DRIVER</strong> Manifest, boarding, settlement</a>
+      <a class="nav-pill danger" href="#cashier"><strong>CASHIER</strong> Cash handover confirmation</a>
+      <a class="nav-pill info" href="#accountant"><strong>ACCOUNTANT</strong> Reconciliation and transfer review</a>
+      <a class="nav-pill ok" href="#manager"><strong>MANAGER</strong> KPI and governance reports</a>
+    </nav>
+
+    <section class="section" id="demo-flows">
+      <div class="section-header">
+        <div>
+          <h2>Main Demo Flows</h2>
+          <p>Use this sequence to walk stakeholders through the mockup in a way that matches the product scope, role responsibilities, and operational lifecycle of the shuttle system.</p>
+        </div>
+        <div class="pill-row">
+          <span class="status accent">Demo order</span>
+          <span class="status info">Cross-role handoff</span>
+          <span class="status ok">Spec-aligned</span>
+        </div>
+      </div>
+
+      <div class="layout-3">
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 1: Passenger Booking</h3>
+            <span class="status accent">Start here</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how a passenger searches for a trip, selects seats, enters passenger data, and receives a confirmed booking.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">Go to PASSENGER. Walk through Public Landing and Search, then the mobile Seat Map, then Checkout and Booking Confirmation, then My Bookings and Notification Center.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Approved stops only, trip must be OPEN, seat availability is rechecked before confirmation, booking code is generated, cancellation is limited by cutoff policy.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 2: Trip Publication</h3>
+            <span class="status warm">Admin setup</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how operations staff prepare master data and publish a trip for sale.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">Go to ADMIN. Start at Operations Dashboard, explain Stops and Routes, Vehicles and Seat Layout, then open Trip Create / Edit and end with Publish Trip.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Driver and vehicle overlap checks, route activation, seat layout generation, trip status change from DRAFT to OPEN.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 3: Booking Review and Seat Control</h3>
+            <span class="status info">Back-office control</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how admin reviews sold seats, passenger stop pairs, and payment states, then performs operational seat actions when needed.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">Stay in ADMIN and walk through Trip Detail, Booking Review, and Seat Control after the trip has been published and bookings exist.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Seat-level records, cash versus bank transfer visibility, passenger reassignment, seat blocking, customer service readiness.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 4: Dispatch and Exception Handling</h3>
+            <span class="status warm">Day-of-service</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how dispatch monitors active trips and handles delays, reassignment, and passenger-impacting exceptions.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">In ADMIN, open Dispatch Board and Exception Handling. Compare a normal OPEN trip with a DELAYED trip.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Operational note capture, event reason logging, passenger notification trigger, auditability of manual interventions.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 5: Driver Manifest and Boarding</h3>
+            <span class="status violet">Trip execution</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how a driver views assigned trips, checks passenger manifest, and records boarding or no-show state.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">Go to DRIVER. Start from Today’s Assigned Trips, then open Manifest and Boarding.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Manifest includes seat, contact, stop sequence, and expected payment visibility. Boarding states update trip execution context.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 6: Stop Execution and Driver Settlement</h3>
+            <span class="status violet">Handoff to finance</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how the driver records stop progress, marks collected cash, and submits settlement after trip completion.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">Remain in DRIVER and walk through Stop Execution and Cash Summary. End with Submit Cash Settlement.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Expected cash is derived from eligible bookings, actual handover is separately recorded, and settlement is only valid after trip completion.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 7: Cashier Confirmation</h3>
+            <span class="status danger">Cash control</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how cashier receives driver handover, confirms actual received money, and marks matched, short, or excess settlement.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">Go to CASHIER. Start at Settlement Queue, then open Settlement Detail and Confirmation.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Driver-submitted values are preserved, cashier-confirmed values are stored separately, discrepancy note is mandatory for abnormal handover.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 8: Accountant Reconciliation</h3>
+            <span class="status info">Finance close</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how accounting reviews daily finance summary, drills into flagged trips, and verifies manual bank transfers.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">Go to ACCOUNTANT. Walk through Daily Reconciliation Dashboard, Trip-level Finance Detail, then Manual Transfer Verification.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Unverified transfer is excluded from recognized totals, unresolved discrepancies remain visible, and review actions must stay auditable.</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h3 class="card-title">Flow 9: Optimization and Management Review</h3>
+            <span class="status ok">End the demo</span>
+          </div>
+          <div class="card-body stack">
+            <div class="note-box">
+              <strong>Objective</strong>
+              <span class="grid-note">Show how future trips can be optimized and how leadership consumes KPI, discrepancy, and governance outputs in read-only mode.</span>
+            </div>
+            <div class="note-box">
+              <strong>How to run in mockup</strong>
+              <span class="grid-note">Return to ADMIN for Optimization Workspace, then finish in MANAGER with Manager Dashboard and Governance Reports.</span>
+            </div>
+            <div class="note-box">
+              <strong>Key business points</strong>
+              <span class="grid-note">Optimization is for future trips only, before/after metrics are shown before approval, and manager can review but cannot change operational configuration.</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="passenger">
+      <div class="section-header">
+        <div>
+          <h2>Passenger Journey Mockup</h2>
+          <p>Aligned with registration, trip search, booking, notification, and self-service cancellation flows in the MVP.</p>
+        </div>
+        <div class="pill-row">
+          <span class="status accent">Flow 1: Registration and Login</span>
+          <span class="status accent">Flow 3: Search and Booking</span>
+          <span class="status warm">Flow 4: Cancellation</span>
+        </div>
+      </div>
+
+      <div class="layout-2">
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Public Landing and Search</h3>
+            <span class="status info">Pre-login</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="search-bar">
+              <div class="field"><label>Origin</label><div class="input">Ho Chi Minh City</div></div>
+              <div class="field"><label>Destination</label><div class="input">Da Lat</div></div>
+              <div class="field"><label>Date</label><div class="input">2026-04-22</div></div>
+              <div class="field"><label>Seats</label><div class="input">2</div></div>
+              <div class="field"><label>Action</label><div class="button">Search Trips</div></div>
+            </div>
+
+            <div class="trip-card-list">
+              <div class="trip-card">
+                <h4>Trip TRP-220426-0730 | HCMC Terminal -> Da Lat Central</h4>
+                <div class="trip-meta">
+                  <span class="mini-pill accent">07:30 departure</span>
+                  <span class="mini-pill ok">11 seats available</span>
+                  <span class="mini-pill warm">16-seat limousine</span>
+                  <span class="mini-pill info">450,000 VND / seat</span>
+                </div>
+                <span class="grid-note">Approved stops: Thu Duc Pickup Hub, Bao Loc Midpoint, Da Lat South Gate, Da Lat Central. Booking cutoff: 30 minutes before departure.</span>
+              </div>
+              <div class="trip-card">
+                <h4>Trip TRP-220426-0930 | HCMC Terminal -> Da Lat Central</h4>
+                <div class="trip-meta">
+                  <span class="mini-pill accent">09:30 departure</span>
+                  <span class="mini-pill danger">4 seats available</span>
+                  <span class="mini-pill warm">16-seat limousine</span>
+                  <span class="mini-pill info">470,000 VND / seat</span>
+                </div>
+                <span class="grid-note">High occupancy trip. Seat map review recommended before checkout.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="phone-shell">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <span>09:41</span>
+              <span>AI Shuttle Passenger</span>
+              <span>5G 92%</span>
+            </div>
+            <div class="phone-content">
+              <div class="stepper">
+                <span class="active-step">1</span>
+                <span>2</span>
+                <span>3</span>
+                <div>Search -> Seats -> Confirm</div>
+              </div>
+
+              <div class="note-box">
+                <strong>Trip Detail</strong>
+                <span class="grid-note">TRP-220426-0730 • Ho Chi Minh City to Da Lat • 07:30 - 13:20 • Vehicle LM-16S-02</span>
+              </div>
+
+              <div class="seat-legend">
+                <span class="legend-pill ok">Available</span>
+                <span class="legend-pill accent">Selected</span>
+                <span class="legend-pill danger">Booked</span>
+                <span class="legend-pill">Blocked</span>
+              </div>
+
+              <div class="seat-map">
+                <div class="seat driver">DRV</div>
+                <div class="seat available">A1</div>
+                <div class="seat booked">A2</div>
+                <div class="seat selected">A3</div>
+                <div class="seat available">B1</div>
+                <div class="seat booked">B2</div>
+                <div class="seat selected">B3</div>
+                <div class="seat available">B4</div>
+                <div class="seat available">C1</div>
+                <div class="seat blocked">C2</div>
+                <div class="seat available">C3</div>
+                <div class="seat available">C4</div>
+              </div>
+
+              <div class="note-box">
+                <strong>Selected seats</strong>
+                <span class="grid-note">A3 for Nguyen Minh Chau, B3 for Le Khanh Linh. Pickup: Thu Duc Pickup Hub. Dropoff: Da Lat Central.</span>
+              </div>
+
+              <div class="button">Continue to Checkout</div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="layout-2">
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Checkout and Booking Confirmation</h3>
+            <span class="status accent">Authenticated passenger</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="checkout-grid">
+              <div class="field"><label>Contact name</label><div class="input">Nguyen Minh Chau</div></div>
+              <div class="field"><label>Contact phone</label><div class="input">0903 555 888</div></div>
+              <div class="field"><label>Contact email</label><div class="input">chau@example.com</div></div>
+              <div class="field"><label>Payment method</label><div class="input">Cash on boarding</div></div>
+            </div>
+
+            <div class="table-card">
+              <div class="artifact-header">
+                <h4 class="artifact-title">Passenger-level booking details</h4>
+                <span class="status info">Seat-level pickup/dropoff</span>
+              </div>
+              <div class="artifact-body">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Seat</th>
+                      <th>Passenger</th>
+                      <th>Pickup</th>
+                      <th>Dropoff</th>
+                      <th>Fare</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>A3</td>
+                      <td>Nguyen Minh Chau</td>
+                      <td>Thu Duc Pickup Hub</td>
+                      <td>Da Lat Central</td>
+                      <td>450,000 VND</td>
+                    </tr>
+                    <tr>
+                      <td>B3</td>
+                      <td>Le Khanh Linh</td>
+                      <td>Thu Duc Pickup Hub</td>
+                      <td>Da Lat Central</td>
+                      <td>450,000 VND</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <strong>Business validation before booking</strong>
+              <span class="grid-note">System re-checks trip status `OPEN`, future departure time, seat availability, pickup-before-dropoff order, and booking cutoff before issuing booking code `BK-2204-8M4P`.</span>
+            </div>
+
+            <div class="action-row">
+              <div class="button">Confirm Booking</div>
+              <div class="ghost">Back to Seat Map</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">My Bookings and Notification Center</h3>
+            <span class="status ok">Post-booking self service</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="booking-list">
+              <div class="booking-item">
+                <h4>BK-2204-8M4P | Confirmed</h4>
+                <div class="trip-meta">
+                  <span class="mini-pill accent">Trip TRP-220426-0730</span>
+                  <span class="mini-pill ok">2 seats</span>
+                  <span class="mini-pill info">Cash</span>
+                  <span class="mini-pill warm">Cancel before 07:00</span>
+                </div>
+                <span class="grid-note">Passengers: Nguyen Minh Chau, Le Khanh Linh. Seat A3, B3. Contact phone verified. Booking created at 09:44.</span>
+              </div>
+              <div class="booking-item">
+                <h4>BK-1704-ZP1N | Completed</h4>
+                <div class="trip-meta">
+                  <span class="mini-pill">Trip TRP-170426-0930</span>
+                  <span class="mini-pill ok">Paid</span>
+                  <span class="mini-pill">Archived</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="notification-list">
+              <div class="notification-item">
+                <strong>Booking confirmed</strong>
+                <span class="grid-note">BK-2204-8M4P has been confirmed. Please arrive at Thu Duc Pickup Hub before 07:10.</span>
+              </div>
+              <div class="notification-item">
+                <strong>Trip reminder</strong>
+                <span class="grid-note">Your trip to Da Lat departs tomorrow at 07:30. Driver contact will be visible before departure.</span>
+              </div>
+            </div>
+
+            <div class="alert">
+              Cancellation after the trip starts is rejected. If the cutoff time has passed, the system keeps seats assigned and maintains the auditable record.
+            </div>
+
+            <div class="action-row">
+              <div class="danger-button">Cancel Booking</div>
+              <div class="ghost">View Booking Detail</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="admin">
+      <div class="section-header">
+        <div>
+          <h2>Admin and Operations Mockup</h2>
+          <p>Aligned with master data setup, trip scheduling, dispatch monitoring, customer service adjustments, notifications, optimization, and audit-sensitive back-office work.</p>
+        </div>
+        <div class="pill-row">
+          <span class="status accent">Flow 2: Trip Publication</span>
+          <span class="status warm">Flow 6: Dispatch and Exceptions</span>
+          <span class="status info">Flow 10: Route Optimization</span>
+          <span class="status">Flow 12: Audit Traceability</span>
+        </div>
+      </div>
+
+      <article class="shell">
+        <aside class="sidebar">
+          <h3>Admin Workspace</h3>
+          <div class="menu">
+            <span class="active">Dashboard</span>
+            <span>Stops and Routes</span>
+            <span>Vehicles and Seat Layouts</span>
+            <span>Trips</span>
+            <span>Dispatch Board</span>
+            <span>Customer Service</span>
+            <span>Optimization</span>
+            <span>Notifications</span>
+            <span>Audit Log</span>
+          </div>
+        </aside>
+
+        <div class="workspace">
+          <div class="workspace-top">
+            <div>
+              <h3>Operations Dashboard</h3>
+              <p>Single source of truth for today’s departures, route occupancy, service exceptions, and operational actions required before trip departure.</p>
+            </div>
+            <div class="action-row">
+              <div class="soft-button">Create Trip</div>
+              <div class="ghost">Export Manifest</div>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi"><strong>18</strong><span>Trips published today across 6 active route corridors.</span></div>
+            <div class="kpi"><strong>74%</strong><span>Average occupancy for today’s departures.</span></div>
+            <div class="kpi"><strong>3</strong><span>Trips requiring manual intervention before departure.</span></div>
+            <div class="kpi"><strong>2</strong><span>Active passenger exceptions pending customer service action.</span></div>
+          </div>
+
+          <div class="admin-grid">
+            <article class="card">
+              <div class="card-header">
+                <h4 class="card-title">Stops and Routes</h4>
+                <span class="status accent">Master data</span>
+              </div>
+              <div class="card-body stack">
+                <div class="trip-card">
+                  <h4>Route HCM-DL-01</h4>
+                  <span class="grid-note">HCMC Terminal -> Thu Duc Pickup Hub -> Bao Loc Midpoint -> Da Lat South Gate -> Da Lat Central</span>
+                  <div class="pill-row">
+                    <span class="mini-pill ok">Pickup/dropoff rules configured</span>
+                    <span class="mini-pill info">Estimated duration: 350 min</span>
+                  </div>
+                </div>
+                <div class="ghost">Manage approved stops</div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h4 class="card-title">Vehicles and Seat Layout</h4>
+                <span class="status warm">Capacity and seat policy</span>
+              </div>
+              <div class="card-body stack">
+                <div class="trip-card">
+                  <h4>LM-16S-02 | 16-seat limousine</h4>
+                  <span class="grid-note">Seat layout template contains 15 passenger seats and 1 blocked technical slot. Maintenance status: Active.</span>
+                </div>
+                <div class="ghost">Edit blocked seats and layout template</div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <h4 class="card-title">Notifications and Audit</h4>
+                <span class="status info">Sensitive actions</span>
+              </div>
+              <div class="card-body stack">
+                <div class="notification-item">
+                  <strong>Trip time change notification queued</strong>
+                  <span class="grid-note">TRP-230426-0630 affected 8 passengers after departure update by operator admin.</span>
+                </div>
+                <div class="audit-item">
+                  <strong>Audit event</strong>
+                  <span class="grid-note">User ADMIN-001 reassigned vehicle for trip TRP-220426-0730 at 09:15 with conflict check passed.</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="layout-2">
+            <article class="screen">
+              <div class="screen-header">
+                <h3 class="screen-title">Trip Create / Edit</h3>
+                <span class="status accent">Draft -> Open</span>
+              </div>
+              <div class="screen-body stack">
+                <div class="trip-form-grid">
+                  <div class="field"><label>Route</label><div class="input">HCM-DL-01</div></div>
+                  <div class="field"><label>Departure time</label><div class="input">2026-04-22 07:30</div></div>
+                  <div class="field"><label>Vehicle</label><div class="input">LM-16S-02</div></div>
+                  <div class="field"><label>Driver</label><div class="input">Tran Quoc Bao</div></div>
+                  <div class="field"><label>Price</label><div class="input">450,000 VND</div></div>
+                  <div class="field"><label>Status</label><div class="input">DRAFT</div></div>
+                  <div class="field"><label>Estimated arrival</label><div class="input">2026-04-22 13:20</div></div>
+                  <div class="field"><label>Booking cutoff</label><div class="input">30 minutes before departure</div></div>
+                </div>
+                <div class="note-box">
+                  <strong>Validation logic</strong>
+                  <span class="grid-note">System rejects overlapping driver assignment, overlapping vehicle assignment, inactive route, inactive vehicle, or seat layout mismatch before trip can be published.</span>
+                </div>
+                <div class="action-row">
+                  <div class="button">Publish Trip</div>
+                  <div class="ghost">Save as Draft</div>
+                </div>
+              </div>
+            </article>
+
+            <article class="screen">
+              <div class="screen-header">
+                <h3 class="screen-title">Trip Detail, Booking Review, and Seat Control</h3>
+                <span class="status ok">TRP-220426-0730</span>
+              </div>
+              <div class="screen-body stack">
+                <div class="trip-meta">
+                  <span class="mini-pill accent">Status: OPEN</span>
+                  <span class="mini-pill info">11 / 15 seats available</span>
+                  <span class="mini-pill warm">Driver assigned</span>
+                  <span class="mini-pill ok">No overlap conflict</span>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Booking code</th>
+                      <th>Passenger</th>
+                      <th>Seat</th>
+                      <th>Pickup -> Dropoff</th>
+                      <th>Payment</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>BK-2204-8M4P</td>
+                      <td>Nguyen Minh Chau</td>
+                      <td>A3</td>
+                      <td>Thu Duc Pickup Hub -> Da Lat Central</td>
+                      <td>Cash / Unpaid</td>
+                      <td>Confirmed</td>
+                    </tr>
+                    <tr>
+                      <td>BK-2204-8M4P</td>
+                      <td>Le Khanh Linh</td>
+                      <td>B3</td>
+                      <td>Thu Duc Pickup Hub -> Da Lat Central</td>
+                      <td>Cash / Unpaid</td>
+                      <td>Confirmed</td>
+                    </tr>
+                    <tr>
+                      <td>BK-2204-TX7D</td>
+                      <td>Pham Duc Anh</td>
+                      <td>A2</td>
+                      <td>HCMC Terminal -> Bao Loc Midpoint</td>
+                      <td>Bank transfer / Pending verification</td>
+                      <td>Confirmed</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="action-row">
+                  <div class="soft-button">Move passenger to another seat</div>
+                  <div class="ghost">Block seat on future trip</div>
+                  <div class="danger-button">Cancel trip</div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="layout-2">
+            <article class="screen">
+              <div class="screen-header">
+                <h3 class="screen-title">Dispatch Board and Exception Handling</h3>
+                <span class="status warm">Day-of-service control</span>
+              </div>
+              <div class="screen-body stack">
+                <div class="filter-grid">
+                  <div class="field"><label>Route</label><div class="input">All active routes</div></div>
+                  <div class="field"><label>Status</label><div class="input">OPEN / IN_PROGRESS / DELAYED</div></div>
+                  <div class="field"><label>Date</label><div class="input">2026-04-22</div></div>
+                  <div class="field"><label>Driver</label><div class="input">All</div></div>
+                </div>
+
+                <div class="queue-list">
+                  <div class="queue-item">
+                    <h4>TRP-220426-0730 | Ho Chi Minh City -> Da Lat</h4>
+                    <div class="trip-meta">
+                      <span class="mini-pill accent">OPEN</span>
+                      <span class="mini-pill ok">Occupancy 27%</span>
+                      <span class="mini-pill warm">Vehicle LM-16S-02</span>
+                    </div>
+                  </div>
+                  <div class="queue-item">
+                    <h4>TRP-220426-0630 | Hanoi -> Hai Phong</h4>
+                    <div class="trip-meta">
+                      <span class="mini-pill danger">DELAYED 25 min</span>
+                      <span class="mini-pill">Exception reason logged</span>
+                      <span class="mini-pill info">Passengers notified</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert">When a trip is delayed, canceled, or reassigned, the system preserves the event reason, generates notifications, and keeps an auditable exception history.</div>
+              </div>
+            </article>
+
+            <article class="screen">
+              <div class="screen-header">
+                <h3 class="screen-title">Optimization Workspace</h3>
+                <span class="status info">Future trip only</span>
+              </div>
+              <div class="screen-body stack">
+                <div class="note-box">
+                  <strong>Optimization target</strong>
+                  <span class="grid-note">Trip TRP-230426-0730 has 9 active bookings with pickup/dropoff demand at Thu Duc Pickup Hub, Bao Loc Midpoint, Da Lat South Gate, and Da Lat Central. Trip status is `OPEN`, not yet in progress.</span>
+                </div>
+
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Plan</th>
+                      <th>Stop order</th>
+                      <th>Estimated duration</th>
+                      <th>Estimated distance</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Current</td>
+                      <td>HCMC Terminal -> Thu Duc -> Bao Loc -> Da Lat South Gate -> Da Lat Central</td>
+                      <td>365 min</td>
+                      <td>304 km</td>
+                    </tr>
+                    <tr>
+                      <td>AI suggestion</td>
+                      <td>HCMC Terminal -> Thu Duc -> Bao Loc -> Da Lat Central -> Da Lat South Gate</td>
+                      <td>344 min</td>
+                      <td>291 km</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+                <div class="timeline-card">
+                  <strong>Explainability</strong>
+                  <span class="grid-note">The proposed stop sequence preserves terminal start and end constraints, preserves pickup-before-dropoff rules, and reduces backtracking for active dropoff demand in central Da Lat.</span>
+                </div>
+
+                <div class="action-row">
+                  <div class="button">Approve Optimization</div>
+                  <div class="ghost">Reject Suggestion</div>
+                  <div class="soft-button">View Run History</div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section" id="driver">
+      <div class="section-header">
+        <div>
+          <h2>Driver Operations Mockup</h2>
+          <p>Aligned with driver login, manifest access, boarding, stop execution, cash marking, and settlement submission after trip completion.</p>
+        </div>
+        <div class="pill-row">
+          <span class="status violet">Flow 5: Driver Trip Execution</span>
+          <span class="status warm">Flow 7: Driver Cash Collection</span>
+        </div>
+      </div>
+
+      <div class="ops-grid">
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Today’s Assigned Trips</h3>
+            <span class="status violet">Driver login</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="trip-card">
+              <h4>TRP-220426-0730 | Ho Chi Minh City -> Da Lat</h4>
+              <div class="trip-meta">
+                <span class="mini-pill accent">07:30 departure</span>
+                <span class="mini-pill ok">4 active bookings</span>
+                <span class="mini-pill info">Expected cash 1,350,000 VND</span>
+              </div>
+              <span class="grid-note">Vehicle LM-16S-02. Notes: Call passenger BK-2204-TX7D if late at Thu Duc Pickup Hub.</span>
+            </div>
+            <div class="ghost">Open Manifest</div>
+          </div>
+        </article>
+
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Manifest and Boarding</h3>
+            <span class="status info">Seat-level execution</span>
+          </div>
+          <div class="screen-body stack">
+            <table>
+              <thead>
+                <tr>
+                  <th>Seat</th>
+                  <th>Passenger</th>
+                  <th>Pickup -> Dropoff</th>
+                  <th>Payment</th>
+                  <th>Boarding</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A3</td>
+                  <td>Nguyen Minh Chau</td>
+                  <td>Thu Duc -> Da Lat Central</td>
+                  <td>Cash / Unpaid</td>
+                  <td><span class="status ok">Boarded</span></td>
+                </tr>
+                <tr>
+                  <td>B3</td>
+                  <td>Le Khanh Linh</td>
+                  <td>Thu Duc -> Da Lat Central</td>
+                  <td>Cash / Paid</td>
+                  <td><span class="status ok">Boarded</span></td>
+                </tr>
+                <tr>
+                  <td>A2</td>
+                  <td>Pham Duc Anh</td>
+                  <td>HCMC Terminal -> Bao Loc Midpoint</td>
+                  <td>Bank transfer / Pending</td>
+                  <td><span class="status danger">No-show</span></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="action-row">
+              <div class="soft-button">Mark Boarded</div>
+              <div class="danger-button">Mark No-show</div>
+              <div class="ghost">Reopen last action</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Stop Execution and Cash Summary</h3>
+            <span class="status warm">Before settlement</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="stop-list">
+              <div class="stop-item">
+                <strong>1. HCMC Terminal</strong>
+                <span class="grid-note">Arrived 07:11 | Departed 07:28 | 1 no-show recorded</span>
+              </div>
+              <div class="stop-item">
+                <strong>2. Thu Duc Pickup Hub</strong>
+                <span class="grid-note">Arrived 07:44 | Departed 07:51 | 2 boarded | 900,000 VND collected</span>
+              </div>
+              <div class="stop-item">
+                <strong>3. Bao Loc Midpoint</strong>
+                <span class="grid-note">Planned next stop. Passenger dropoff expected at 10:52.</span>
+              </div>
+            </div>
+
+            <div class="settlement-grid">
+              <div class="field"><label>Expected cash</label><div class="input">1,350,000 VND</div></div>
+              <div class="field"><label>Collected cash marked paid</label><div class="input">900,000 VND</div></div>
+              <div class="field"><label>Actual handover</label><div class="input">900,000 VND</div></div>
+              <div class="field"><label>Trip status required</label><div class="input">COMPLETED</div></div>
+            </div>
+
+            <div class="note-box">
+              <strong>Settlement note</strong>
+              <span class="grid-note">Passenger A2 was bank-transfer pending and did not board. Remaining cash shortfall linked to one unpaid cash passenger dropped at Da Lat South Gate.</span>
+            </div>
+
+            <div class="button">Submit Cash Settlement</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="cashier">
+      <div class="section-header">
+        <div>
+          <h2>Cashier Settlement Mockup</h2>
+          <p>Aligned with trip settlement queue, handover confirmation, discrepancy note capture, and preservation of both driver-submitted and cashier-confirmed values.</p>
+        </div>
+        <div class="pill-row">
+          <span class="status danger">Flow 8: Cashier Settlement</span>
+        </div>
+      </div>
+
+      <div class="layout-2">
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Settlement Queue</h3>
+            <span class="status danger">Trips waiting for handover</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="queue-list">
+              <div class="queue-item">
+                <h4>TRP-220426-0730 | Driver Tran Quoc Bao</h4>
+                <div class="trip-meta">
+                  <span class="mini-pill accent">Submitted</span>
+                  <span class="mini-pill info">Expected 1,350,000 VND</span>
+                  <span class="mini-pill danger">Actual 900,000 VND</span>
+                </div>
+              </div>
+              <div class="queue-item">
+                <h4>TRP-220426-0530 | Driver Le Van Tin</h4>
+                <div class="trip-meta">
+                  <span class="mini-pill ok">Matched</span>
+                  <span class="mini-pill info">Ready for accountant review</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Settlement Detail and Confirmation</h3>
+            <span class="status warm">Trip-level discrepancy handling</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="settlement-grid">
+              <div class="field"><label>Trip</label><div class="input">TRP-220426-0730</div></div>
+              <div class="field"><label>Driver submitted expected</label><div class="input">1,350,000 VND</div></div>
+              <div class="field"><label>Driver submitted actual</label><div class="input">900,000 VND</div></div>
+              <div class="field"><label>Cashier counted actual</label><div class="input">900,000 VND</div></div>
+            </div>
+
+            <div class="textarea">One cash passenger remained unpaid on arrival at Da Lat South Gate. Driver note reviewed, boarding and manifest states checked.</div>
+
+            <div class="pill-row">
+              <span class="status danger">Settlement status: SHORT</span>
+              <span class="status info">Driver value preserved</span>
+              <span class="status">Cashier confirmation auditable</span>
+            </div>
+
+            <div class="action-row">
+              <div class="danger-button">Mark as Short</div>
+              <div class="soft-button">Return for Correction</div>
+              <div class="ghost">Attach discrepancy note</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="accountant">
+      <div class="section-header">
+        <div>
+          <h2>Accountant Reconciliation Mockup</h2>
+          <p>Aligned with daily finance summary, filters by route and discrepancy status, trip-level drilldown, manual transfer verification, and review closure.</p>
+        </div>
+        <div class="pill-row">
+          <span class="status info">Flow 9: Accountant Reconciliation</span>
+          <span class="status">Flow 12: Finance Audit</span>
+        </div>
+      </div>
+
+      <div class="finance-grid">
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Daily Reconciliation Dashboard</h3>
+            <span class="status info">2026-04-22</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="recon-grid">
+              <div class="field"><label>Date</label><div class="input">2026-04-22</div></div>
+              <div class="field"><label>Route</label><div class="input">All routes</div></div>
+              <div class="field"><label>Payment method</label><div class="input">All methods</div></div>
+              <div class="field"><label>Discrepancy status</label><div class="input">Unresolved only</div></div>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi"><strong>8</strong><span>Completed trips included in today’s finance summary.</span></div>
+              <div class="kpi"><strong>2</strong><span>Trips with settlement discrepancy.</span></div>
+              <div class="kpi"><strong>3</strong><span>Manual transfers still pending verification.</span></div>
+              <div class="kpi"><strong>1</strong><span>Trip missing cashier confirmation.</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Trip-level Finance Detail</h3>
+            <span class="status warm">TRP-220426-0730</span>
+          </div>
+          <div class="screen-body stack">
+            <table>
+              <thead>
+                <tr>
+                  <th>Booking</th>
+                  <th>Passenger</th>
+                  <th>Method</th>
+                  <th>Payment state</th>
+                  <th>Finance effect</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>BK-2204-8M4P</td>
+                  <td>Nguyen Minh Chau / Le Khanh Linh</td>
+                  <td>Cash</td>
+                  <td>1 paid, 1 unpaid</td>
+                  <td>Included in cash expected, partially reconciled</td>
+                </tr>
+                <tr>
+                  <td>BK-2204-TX7D</td>
+                  <td>Pham Duc Anh</td>
+                  <td>Bank transfer</td>
+                  <td>Pending verification</td>
+                  <td>Excluded from verified transfer total</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="alert">Trip flagged because settlement is short and one bank transfer remains unverified.</div>
+          </div>
+        </article>
+
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Manual Transfer Verification</h3>
+            <span class="status accent">Booking-level review</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="form-grid">
+              <div class="field"><label>Booking code</label><div class="input">BK-2204-TX7D</div></div>
+              <div class="field"><label>Declared amount</label><div class="input">450,000 VND</div></div>
+              <div class="field"><label>Transfer ref</label><div class="input">VCB-DA-184905</div></div>
+              <div class="field"><label>Verification result</label><div class="input">Rejected</div></div>
+            </div>
+            <div class="textarea">Bank screenshot does not match the declared transfer time window. Request passenger support follow-up before marking as paid.</div>
+            <div class="action-row">
+              <div class="danger-button">Reject Transfer</div>
+              <div class="soft-button">Mark Verified</div>
+              <div class="ghost">Add reconciliation note</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="manager">
+      <div class="section-header">
+        <div>
+          <h2>Manager KPI and Governance Mockup</h2>
+          <p>Aligned with read-only dashboards, route performance review, discrepancy trends, optimization benefit review, and governance visibility without configuration permissions.</p>
+        </div>
+        <div class="pill-row">
+          <span class="status ok">Flow 11: KPI and Governance Review</span>
+          <span class="status">Read-only role</span>
+        </div>
+      </div>
+
+      <div class="layout-2">
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Manager Dashboard</h3>
+            <span class="status ok">Read-only analytics</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="filter-grid">
+              <div class="field"><label>Date range</label><div class="input">2026-04-01 to 2026-04-22</div></div>
+              <div class="field"><label>Route</label><div class="input">All active routes</div></div>
+              <div class="field"><label>Payment mix</label><div class="input">All methods</div></div>
+              <div class="field"><label>View</label><div class="input">Operations + Finance</div></div>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi"><strong>78%</strong><span>Average occupancy across active corridor trips.</span></div>
+              <div class="kpi"><strong>4.82B</strong><span>Total recognized revenue this month.</span></div>
+              <div class="kpi"><strong>11</strong><span>Delay and exception events above tolerance.</span></div>
+              <div class="kpi"><strong>6</strong><span>Unresolved settlement discrepancies.</span></div>
+            </div>
+            <div class="chart"></div>
+          </div>
+        </article>
+
+        <article class="screen">
+          <div class="screen-header">
+            <h3 class="screen-title">Governance Reports</h3>
+            <span class="status info">No configuration access</span>
+          </div>
+          <div class="screen-body stack">
+            <div class="report-list">
+              <div class="report-item">
+                <h4>Route Performance Report</h4>
+                <span class="grid-note">Route HCM-DL-01 maintains highest occupancy but shows increased late departure incidents at Thu Duc Pickup Hub.</span>
+              </div>
+              <div class="report-item">
+                <h4>Discrepancy Trend Report</h4>
+                <span class="grid-note">Cash shortfalls are concentrated on trips where cash collection occurs at intermediate dropoff stops.</span>
+              </div>
+              <div class="report-item">
+                <h4>Optimization Benefit Report</h4>
+                <span class="grid-note">Approved optimization runs reduced planned route duration by 4.8% on average for future Da Lat corridor trips.</span>
+              </div>
+              <div class="report-item">
+                <h4>Audit Trail Summary</h4>
+                <span class="grid-note">Manager may review sensitive action history, but cannot change user roles, policies, or trip configuration.</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="footer-note">
+      <strong>How to use this mockup</strong><br />
+      Open this HTML file directly in a browser for demo, review, or UI discussion. The screens are intentionally static but designed to map closely to the documented MVP flows and use cases. This makes the file useful as a visual contract before implementing the real frontend in React and the role-based backend modules in NestJS.
+    </section>
+  </main>
+</body>
+</html>
